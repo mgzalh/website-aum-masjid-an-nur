@@ -1,0 +1,214 @@
+/* Tema publik Masjid An-Nur */
+:root {
+  --emerald-900:#103c35; --emerald-800:#205647; --emerald-700:#29634f;
+  --emerald-600:#47806a; --emerald-50:#eaf0e7; --gold:#ebc47f;
+  --bg:#f9f7f0; --surface:#fffdf7; --text:#253c35; --muted:#556760;
+  --border:#d8ded1; --radius:6px; --shadow:none;
+  --display:Georgia, "Times New Roman", serif;
+}
+.app { display:flex; flex-direction:column; min-height:100vh; }
+.main { flex:1; }
+.container { width:min(1184px, calc(100% - clamp(2.25rem, 9vw, 7.5rem))); }
+h1,h2,h3 { font-family:var(--display); font-weight:500; letter-spacing:-.035em; line-height:1.13; }
+h2 { font-size:clamp(1.9rem,3.3vw,3rem); }
+h3 { font-size:1.45rem; }
+.section { padding-block:clamp(2.5rem,5vw,4.6rem); }
+.btn { border-radius:4px; }
+.navbar { background:#fbfaf5; border-bottom:1px solid var(--border); box-shadow:none; }
+.navbar-inner { min-height:74px; }
+.brand { gap:.7rem; color:var(--emerald-900); }
+.brand-mark { width:41px; height:45px; background:var(--emerald-900); color:#f3d496; border-radius:22px 22px 6px 6px; }
+.brand-text strong { font:600 1.35rem/1.1 var(--display); letter-spacing:-.045em; }
+.brand-text small { margin-top:.3rem; font:600 .63rem/1.2 var(--font); text-transform:uppercase; letter-spacing:.16em; color:var(--emerald-800); opacity:1; }
+.nav-links { gap:clamp(.25rem,1.25vw,1.35rem); align-items:center; }
+.nav-links a { position:relative; background:transparent; border-radius:0; padding:.6rem .21rem; font-size:.9rem; font-weight:600; color:#42574f; }
+.nav-links a:hover,.nav-links a.active { background:transparent; color:var(--emerald-900); }
+.nav-links a.active::after,.nav-links a:hover::after { content:""; position:absolute; left:.2rem; right:.2rem; bottom:.2rem; height:2px; background:#a57434; }
+.menu-toggle { color:var(--emerald-900); border:1px solid var(--border); border-radius:4px; }
+
+/* Galeri dalam bingkai perangko */
+.home-hero,.page-header { position:relative; isolation:isolate; overflow:hidden; background:#103b34; color:#fcf8e8; }
+.home-hero {
+  background-image:linear-gradient(90deg,rgba(8,39,34,.96) 0%,rgba(8,39,34,.90) 26%,rgba(8,39,34,.66) 52%,rgba(8,39,34,.34) 100%),url("/images/mihrab-masjid-an-nur.jpg");
+  background-position:center,center;
+  background-size:cover;
+}
+.home-hero::before,.home-hero::after { display:none; }
+.home-hero .hero-layout {
+  min-height:clamp(560px,57vw,700px);
+  padding-block:4rem;
+}
+.home-hero .hero-copy { max-width:620px; }
+.home-hero::before,.page-header::before {
+  content:""; pointer-events:none; position:absolute; inset:0; z-index:-1;
+  background-image:repeating-linear-gradient(45deg,transparent 0 33px,#b8c8a413 34px,transparent 35px 68px),
+    repeating-linear-gradient(-45deg,transparent 0 33px,#b8c8a413 34px,transparent 35px 68px);
+  mask-image:linear-gradient(90deg,transparent 12%,#000 99%);
+}
+.home-hero::after { content:""; position:absolute; pointer-events:none; z-index:-1; width:min(40vw,600px); aspect-ratio:1; right:-10%; top:22%; transform:rotate(45deg); border:1px solid #c0ceac29; outline:1px solid #c0ceac1c; outline-offset:12px; }
+.hero-layout { display:grid; grid-template-columns:1.1fr 1fr; align-items:center; gap:2rem; padding-block:clamp(2.75rem,4.2vw,4.7rem); }
+.place { display:flex; align-items:center; gap:.7rem; margin:0 0 1.35rem; color:#e8daaf; font:600 .7rem/1.5 var(--font); text-transform:uppercase; letter-spacing:.19em; }
+.place span { font-size:1.3rem; line-height:1; color:var(--gold); }
+.hero-copy h1 { font:400 clamp(4.5rem,7vw,7.1rem)/.94 var(--display); letter-spacing:-.065em; color:#fffaf0; margin:0 0 1.5rem; }
+.hero-copy h1 em { display:block; font-weight:400; color:#efd19b; }
+.hero-description { color:#dde5d9; max-width:27em; font-size:clamp(1rem,1.23vw,1.15rem); line-height:1.65; }
+.hero-links { display:flex; align-items:center; flex-wrap:wrap; gap:.8rem 1.65rem; margin-top:1.7rem; }
+.hero-links a { font-size:.9rem; font-weight:650; }
+.btn-gold { gap:1.25rem; padding:.8rem 1.1rem; color:#153c31; }
+.btn-gold:hover { background:#f6d79f; }
+.hero-profile { color:#fff8e6; text-decoration:none; padding-block:.4rem; border-bottom:1px solid #d9d5b0a8; }
+.hero-profile span { margin-left:.6rem; }
+.gallery { margin:0; width:min(100%,clamp(248px,25vw,350px)); justify-self:center; position:relative; }
+.stamp {
+  margin:0;
+  padding:13px 13px 4px; background:#f2eddd; transform:rotate(2deg); color:#294039;
+  mask:radial-gradient(circle at top,transparent 2.7px,#000 3.4px) top / 12px 52% repeat-x,
+    radial-gradient(circle at bottom,transparent 2.7px,#000 3.4px) bottom / 12px 52% repeat-x;
+}
+.stamp::before,.stamp::after { content:""; position:absolute; top:3px; bottom:3px; width:5px; z-index:1; pointer-events:none; background:radial-gradient(circle at 0 50%,#103b34 2.7px,transparent 3.4px) 0 0 / 5px 12px; }
+.stamp::before { left:0; }
+.stamp::after { right:0; transform:scaleX(-1); }
+.stamp-photo { background:#254b3c; width:100%; aspect-ratio:5 / 6; display:block; position:relative; border:0; padding:0; cursor:pointer; overflow:hidden; }
+.stamp-photo img,.stamp-photo canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.stamp-photo canvas { opacity:0; }
+.stamp-photo:focus-visible { outline:3px solid #805617; outline-offset:2px; }
+.stamp figcaption { display:flex; align-items:baseline; justify-content:space-between; gap:.4rem; padding:.58rem .12rem .72rem; font:italic 1rem/1.25 var(--display); }
+.stamp small { font:.65rem/1.2 ui-monospace,monospace; letter-spacing:.08em; white-space:nowrap; }
+.gallery-controls { display:flex; align-items:center; justify-content:center; gap:1rem; margin-top:14px; color:#e8e6d4; font-size:.75rem; letter-spacing:.05em; }
+.gallery-controls button { width:34px; height:34px; border:1px solid #91a490; background:transparent; color:#fff7e2; border-radius:50%; font:1.1rem/1 var(--font); cursor:pointer; }
+.gallery-controls button:hover { background:#31594e; }
+.gallery-controls button:disabled { opacity:.55; }
+
+.page-header { padding-block:clamp(2.5rem,5vw,4.75rem); border:0; }
+.page-header .container::before { content:""; display:block; width:2.4rem; height:2px; margin-bottom:1rem; background:var(--gold); }
+.page-header h1 { color:#fff9e9; font-size:clamp(2.65rem,5.8vw,5.25rem); }
+.page-header p { color:#d8e2d4; max-width:60ch; }
+.section-head { align-items:center; gap:.6rem 1rem; margin-bottom:1.65rem; }
+.section-head h2 { margin:0; }
+.section-head a { font-size:.86rem; border-bottom:1px solid #a5b4a4; padding-block:.25rem; }
+.section-head a span { margin-left:.38rem; }
+.program-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.1rem; }
+.program-card,.news-card { padding:clamp(1.2rem,2.1vw,1.85rem); }
+.program-card { border-top:3px solid #688778; }
+.program-card:nth-child(3n + 2) { border-top-color:#b89352; }
+.program-card:nth-child(3n) { border-top-color:#849fa3; }
+.program-card h3,.news-card h3 { font-size:clamp(1.45rem,2.1vw,1.9rem); }
+.program-card p,.news-card p { color:var(--muted); line-height:1.65; margin:.65rem 0 0; }
+.program-symbols { display:flex; align-items:center; justify-content:space-between; color:#487260; margin-bottom:1.4rem; }
+.program-symbols span { font-size:1.1rem; line-height:1; }
+.news-band { background:#edf0e7; border-block:1px solid var(--border); }
+.card time,.agenda-item time { color:#79602d; }
+.news-card time { display:block; margin:.5rem 0; }
+.mosque-summary { border-top:1px solid var(--border); }
+.mosque-summary p { max-width:70ch; }
+.stat dd { margin:.2rem 0 0; color:var(--emerald-900); font:2rem var(--display); }
+.agenda-list + h2 { margin-top:2.8rem; }
+.footer { margin-top:2.5rem; padding-top:3.5rem; }
+.footer h3 { font-size:1.2rem; color:#efd5a7; }
+.footer .small { color:#c9d9cb; }
+a.card { transition:transform .18s ease,border-color .18s ease; }
+a.card:hover { transform:translateY(-3px); }
+@media (max-width:850px) {
+  .navbar-inner { flex-wrap:wrap; padding-block:.7rem; min-height:64px; gap:.4rem 1rem; }
+  .menu-toggle { display:inline-block; }
+  .nav-links { display:none; width:100%; align-items:stretch; padding-bottom:.6rem; }
+  .nav-links.open { display:grid; grid-template-columns:1fr 1fr; gap:.15rem .8rem; }
+  .nav-links a { padding:.65rem .3rem; }
+  .nav-links a.active { background:#e7eee4; }
+  .nav-links a.active::after { display:none; }
+  .program-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:640px) {
+  .home-hero {
+    background-image:linear-gradient(90deg,rgba(8,39,34,.93),rgba(8,39,34,.61)),url("/images/mihrab-masjid-an-nur.jpg");
+    background-position:center,58% center;
+  }
+  .home-hero .hero-layout { min-height:0; padding-block:3rem; }
+  .home-hero .hero-copy { max-width:100%; }
+  .hero-layout { grid-template-columns:1fr; gap:2.2rem; padding-block:2.7rem 1.5rem; }
+  .hero-copy h1 { font-size:clamp(3.3rem,12vw,4.8rem); }
+  .hero-copy h1 em { display:inline; }
+  .hero-description { max-width:36ch; }
+  .place { margin-bottom:.95rem; font-size:.66rem; }
+  .hero-links { margin-top:1.1rem; }
+  .gallery { width:min(75%,265px); }
+  .program-grid { grid-template-columns:1fr; }
+  .section-head { margin-bottom:1.2rem; }
+  .program-symbols { margin-bottom:.95rem; }
+  .program-card { padding:1.2rem; }
+  .info-list { grid-template-columns:1fr; gap:.2rem; }
+  .info-list dd + dt { margin-top:.6rem; }
+  .grid-3 { grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); }
+}
+
+.weekly-schedule { margin-top:1.5rem; border-block:1px solid var(--border); }
+.weekly-schedule summary { cursor:pointer; padding:1rem .15rem; font-weight:600; color:var(--emerald-800); }
+.weekly-schedule[open] { padding-bottom:1.2rem; }
+
+.profile-overview {
+  max-width:1050px; margin-block:clamp(1.5rem, 4vw, 3rem);
+  background:var(--surface); border:1px solid var(--border); border-radius:8px; overflow:hidden;
+}
+.profile-intro { display:grid; grid-template-columns:minmax(0, 1fr) minmax(180px, 28%); }
+.profile-intro > div, .profile-detail { padding:clamp(1.25rem, 3vw, 2.3rem); }
+.profile-intro h2 { margin:0 0 .85rem; font-size:clamp(1.65rem, 3vw, 2.45rem); }
+.profile-facts { margin:0; }
+.profile-facts > div { display:grid; grid-template-columns:8rem 1fr; gap:.25rem 1rem; padding:.65rem 0; border-top:1px solid var(--border); }
+.profile-facts dt { color:var(--muted); }
+.profile-facts dd { margin:0; overflow-wrap:anywhere; }
+.profile-photo { width:100%; height:100%; max-height:320px; object-fit:cover; align-self:center; }
+.profile-detail { border-top:1px solid var(--border); }
+.profile-detail h3 { font-size:1.55rem; }
+.profile-detail p, .profile-detail ol { margin-bottom:0; }
+.profile-text { white-space:pre-line; }
+.profile-note { margin:0; padding:.8rem clamp(1.25rem, 3vw, 2.3rem); background:var(--emerald-50); color:var(--muted); font-size:.9rem; }
+@media (max-width:640px) {
+  .profile-intro { grid-template-columns:1fr; }
+  .profile-photo { grid-row:1; height:145px; object-position:center 42%; }
+  .profile-facts > div { grid-template-columns:1fr; }
+}
+
+/* Bagan pengurus */
+.org-section { padding-bottom:3rem; }
+.org-section > h2, .org-period { text-align:center; }
+.org-period { color:var(--muted); margin-bottom:1.7rem; }
+.org-chart { --line:#a9b9a7; max-width:1050px; margin:auto; }
+.org-card, .org-branch-title {
+  padding:1rem 1.2rem; background:var(--surface); border:1px solid var(--border); border-radius:8px;
+}
+.org-card h3, .org-branch-title { color:var(--emerald-900); font:600 .92rem/1.35 var(--font); letter-spacing:0; }
+.org-card ul { list-style:none; padding:0; margin:.65rem 0 0; }
+.org-card li { display:flex; align-items:center; gap:.7rem; line-height:1.4; overflow-wrap:anywhere; }
+.org-card li + li { margin-top:.6rem; }
+.org-card li small { display:block; }
+.org-card img, .org-initial { width:36px; height:36px; flex:none; border-radius:50%; object-fit:cover; }
+.org-initial { display:grid; place-items:center; background:var(--emerald-50); color:var(--emerald-800); font-weight:600; }
+.org-leader { width:min(100%,300px); margin:auto; position:relative; }
+.org-leader + .org-leader, .org-leader + .org-branches { padding-top:24px; }
+.org-leader + .org-leader::before, .org-leader + .org-branches::before {
+  content:""; position:absolute; top:0; left:50%; height:24px; border-left:2px solid var(--line);
+}
+.org-leader .org-card { border-top:3px solid #b18a4a; }
+.org-leader:not(.org-leader + .org-leader) .org-card { background:var(--emerald-900); color:white; }
+.org-leader:not(.org-leader + .org-leader) h3 { color:#f1d599; }
+.org-branches { position:relative; display:flex; align-items:flex-start; }
+.org-branch { position:relative; flex:1; min-width:0; padding:21px .55rem 0; }
+.org-branch::before { content:""; position:absolute; left:0; right:0; top:0; border-top:2px solid var(--line); }
+.org-branch:first-child::before { left:50%; }
+.org-branch:last-child::before { right:50%; }
+.org-branch::after { content:""; position:absolute; height:21px; left:50%; top:0; border-left:2px solid var(--line); }
+.org-branch-title { background:var(--emerald-50); }
+.org-units { margin-left:1rem; padding:.9rem 0 0 1rem; border-left:2px solid var(--line); }
+.org-units .org-card { position:relative; margin-bottom:.7rem; }
+.org-units .org-card::before { content:""; position:absolute; width:1rem; left:calc(-1rem - 1px); top:1.55rem; border-top:2px solid var(--line); }
+.org-advisers { border-top:1px solid var(--border); margin-top:1.6rem; padding-top:1.4rem; }
+.org-advisers ul { display:flex; flex-wrap:wrap; gap:.65rem 2rem; }
+.org-advisers li + li { margin:0; }
+@media (max-width:720px) {
+  .org-branches { flex-direction:column; align-items:stretch; }
+  .org-branch { margin-left:1rem; padding:0 0 .85rem 1rem; border-left:2px solid var(--line); }
+  .org-branch::before, .org-branch:first-child::before, .org-branch:last-child::before { left:0; right:auto; width:1rem; top:1.45rem; }
+  .org-branch::after { display:none; }
+  .org-leader + .org-branches::before { left:1rem; right:50%; height:12px; border:0; border-bottom:2px solid var(--line); border-right:2px solid var(--line); }
+  .org-leader + .org-branches { padding-top:14px; }
+}

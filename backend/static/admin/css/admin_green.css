@@ -1,0 +1,27 @@
+/* Tema hijau panel admin, mengikuti palet emerald website masjid.
+   Dimuat dari templates/admin/base_site.html setelah CSS bawaan admin. */
+:root {
+  --header-bg: #065f46;
+  --header-color: #ecfdf5;
+  --header-branding-color: #fbf3d5;
+  --header-link-color: #ffffff;
+  --breadcrumbs-bg: #047857;
+  --breadcrumbs-fg: #d1fae5;
+  --breadcrumbs-link-fg: #ffffff;
+  --button-bg: #047857;
+  --button-hover-bg: #065f46;
+  --default-button-bg: #065f46;
+  --default-button-hover-bg: #047857;
+  --object-tools-bg: #047857;
+  --object-tools-hover-bg: #065f46;
+  --primary: #047857;
+  --secondary: #065f46;
+  --accent: #c9a227;
+  --primary-fg: #ffffff;
+  --link-fg: #047857;
+  --link-hover-color: #065f46;
+  --link-selected-fg: #047857;
+  --selected-bg: #d1fae5;
+  --selected-row: #ecfdf5;
+}
+#site-name a { color: #fbf3d5; }

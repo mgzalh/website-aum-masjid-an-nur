@@ -1,0 +1,56 @@
+# Menjalankan seluruh website: docker compose up --build
+# Lalu: docker compose exec api uv run python manage.py seed_data
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: masjid
+      POSTGRES_USER: masjid
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-masjid-dev-only}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U masjid -d masjid"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build:
+      context: ./backend
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      DATABASE_URL: postgres://masjid:${POSTGRES_PASSWORD:-masjid-dev-only}@db:5432/masjid
+      MEDIA_ROOT: /app/media
+      PORT: "8000"
+    ports:
+      - "8000:8000"
+    volumes:
+      - media-data:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/profil/', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+    ports:
+      - "3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  db-data:
+  media-data:

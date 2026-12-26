@@ -1,0 +1,23 @@
+[project]
+name = "masjid-an-nur-backend"
+version = "1.0.0"
+description = "Backend REST API website AUM Masjid An-Nur Tanjung Anom (Django + DRF)"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=6.0,<7.0",
+    "djangorestframework>=3.17",
+    "django-cors-headers>=4.6",
+    "drf-spectacular>=0.28",
+    "djangorestframework-simplejwt>=5.4",
+    "dj-database-url>=2.3",
+    "psycopg[binary]>=3.2",
+    "gunicorn>=23.0",
+    "whitenoise>=6.8",
+    "pillow>=11.0",
+]
+
+[dependency-groups]
+dev = []
+
+[tool.uv]
+package = false

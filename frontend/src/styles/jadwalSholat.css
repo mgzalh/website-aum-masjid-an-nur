@@ -1,0 +1,103 @@
+.page-header.prayer-header { padding-block: clamp(1.65rem, 2.7vw, 2.75rem); }
+.prayer-heading, .prayer-toolbar, .prayer-countdown, .prayer-dawn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.prayer-header .prayer-heading h1 { font-size: clamp(2.7rem, 5vw, 4.5rem); }
+.prayer-clock { text-align: right; }
+.prayer-clock time {
+  font-variant-numeric: tabular-nums;
+  color: #f3d496;
+  font-size: clamp(1.8rem, 3.2vw, 3rem);
+  line-height: 1.25;
+  letter-spacing: -.035em;
+}
+.prayer-clock small { font-size: 1rem; letter-spacing: .05em; }
+.prayer-section { padding-block: clamp(1.7rem, 2.6vw, 2.5rem) 1rem; }
+.prayer-toolbar { flex-wrap: wrap; margin-bottom: 1.5rem; }
+.prayer-toolbar h2 { font-size: clamp(1.8rem, 2.7vw, 2.45rem); margin: 0; }
+.prayer-switch {
+  display: flex;
+  background: var(--surface);
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.prayer-switch button {
+  background: transparent;
+  color: var(--emerald-900);
+  border: 0;
+  border-radius: 4px;
+  font: 600 .9rem/1.3 var(--font);
+  padding: .75rem 1rem;
+  cursor: pointer;
+}
+.prayer-switch button:hover { background: var(--emerald-50); }
+.prayer-switch button[aria-pressed="true"] { background: var(--emerald-900); color: #fffaf0; }
+.prayer-grid {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: clamp(1.25rem, 3.5vw, 3.5rem);
+  font-variant-numeric: tabular-nums;
+}
+.prayer-next {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+  color: #fffdf5;
+  background: linear-gradient(90deg, #072a25ea, #102f293d),
+    linear-gradient(0deg, #071e1be6, transparent 60%),
+    #103b34 url("/images/background-masjid.jpeg") center 31% / cover;
+}
+.prayer-target p {
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  font-size: .78rem;
+  font-weight: 600;
+  color: #fae6bb;
+}
+.prayer-target h3 {
+  font-size: clamp(2.6rem, 4.5vw, 4.4rem);
+  color: inherit;
+  margin: 0;
+}
+.prayer-target time { font-size: 1.3rem; }
+.prayer-countdown { border-top: 1px solid #ffffff60; padding-top: 1rem; flex-wrap: wrap; gap: .4rem; }
+.prayer-countdown strong { color: #f5d59a; font-size: clamp(1.6rem, 2.35vw, 2rem); font-weight: 500; }
+.prayer-times .plain-list li {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: .65rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+  margin: 0;
+  font-size: 1.12rem;
+  color: var(--emerald-900);
+}
+.prayer-times li time { margin-left: auto; font-size: 1.5rem; font-weight: 600; }
+.prayer-times .is-next {
+  background: #f4e7cb;
+  box-shadow: inset 3px 0 #ae7d35;
+  font-weight: 600;
+}
+.prayer-times small { font-size: .76rem; color: #755323; }
+.prayer-dawn { padding: 1rem 1.1rem .1rem; color: var(--muted); }
+.prayer-dawn time { margin-left: .4rem; color: var(--emerald-900); font-weight: 600; }
+.prayer-source { margin: 1.25rem 0 0; color: var(--muted); font-size: .85rem; }
+@media (max-width: 740px) {
+  .prayer-heading { flex-direction: column; align-items: start; }
+  .prayer-clock { text-align: left; }
+  .prayer-grid { grid-template-columns: 1fr; }
+  .prayer-switch { width: 100%; }
+  .prayer-switch button { flex: 1; padding-inline: .35rem; font-size: .85rem; }
+  .prayer-next { gap: 1rem; padding: 1.35rem; }
+  .prayer-target p { margin-bottom: .45rem; }
+  .prayer-countdown { padding-top: .65rem; }
+  .prayer-times li, .prayer-dawn { padding-inline: .75rem; }
+  .prayer-dawn { font-size: .91rem; }
+}
