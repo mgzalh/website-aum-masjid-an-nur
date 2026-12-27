@@ -1,21 +1,20 @@
-.app { padding-top: 106px; }
-html { scroll-padding-top: 110px; }
+.app { padding-top: 0; }
+html { scroll-padding-top: 90px; }
 .floating-navbar {
-  position: fixed;
-  top: 16px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(1280px, calc(100% - 32px));
-  border: 1px solid #62857880;
-  border-radius: 999px;
+  position: sticky;
+  top: 0;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #62857880;
+  border-radius: 0;
   background: #103c35f5;
-  box-shadow: 0 8px 28px #0b29252b;
+  box-shadow: 0 3px 14px #0b292525;
   backdrop-filter: blur(16px);
 }
 .floating-navbar .navbar-inner {
-  width: 100%;
+  width: min(1184px, calc(100% - clamp(2.25rem, 9vw, 7.5rem)));
   min-height: 72px;
-  padding: 10px 20px;
+  padding: 10px 0;
   flex-wrap: nowrap;
 }
 .floating-navbar .brand { color: #fff8e9; flex-shrink: 0; }
@@ -65,8 +64,7 @@ html { scroll-padding-top: 110px; }
   min-height: 42px;
 }
 @media (max-width: 1080px) {
-  .floating-navbar { border-radius: 28px; }
-  .floating-navbar .navbar-inner { flex-wrap: wrap; gap: .65rem; padding: 12px 16px; }
+  .floating-navbar .navbar-inner { flex-wrap: wrap; gap: .65rem; padding: 12px 0; }
   .floating-navbar .menu-toggle { display: inline-block; }
   .floating-navbar .nav-links {
     display: none;
@@ -80,9 +78,7 @@ html { scroll-padding-top: 110px; }
   .floating-navbar .nav-links a { padding: .75rem; }
 }
 @media (max-width: 480px) {
-  .app { padding-top: 98px; }
-  .floating-navbar { top: 10px; width: calc(100% - 20px); }
-  .floating-navbar .navbar-inner { padding: 10px 12px; }
+  .floating-navbar .navbar-inner { padding: 10px 0; }
   .floating-navbar .brand-text strong { font-size: 1.2rem; }
   .floating-navbar .brand-mark { width: 36px; height: 36px; }
 }
