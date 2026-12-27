@@ -39,7 +39,7 @@ Website Amal Usaha Muhammadiyah (AUM) berupa masjid, dibangun sebagai **Tugas 2 
 | Foto masjid (hero) | Belum ada | — | — | Perlu izin pengurus |
 | Foto pengurus | Belum ada | — | — | Perlu izin pengurus |
 
-Data yang belum tersedia sengaja tidak dikarang. Pengurus dapat melengkapinya melalui Django Admin (`/admin/`) atau dashboard `/kelola`.
+Data yang belum tersedia sengaja tidak dikarang. Pengurus dapat melengkapinya melalui Django Admin di backend (`http://localhost:8000/admin/` untuk lokal), juga bisa dibuka melalui ikon gembok di footer. Halaman kelola dan login frontend sudah dihapus; alamat lama `/kelola` dan `/masuk` mengalihkan ke Django Admin.
 
 > **[PERLU DIISI]** Nama pengurus yang memberi izin (jika ada data atau foto yang diperoleh dari pengurus secara langsung). Lembar izin bertanda tangan dikumpulkan terpisah melalui Google Classroom, bukan di repo ini.
 
@@ -109,7 +109,7 @@ cp .env.example .env              # isi SECRET_KEY bila perlu
 uv sync                           # memasang dependensi dari uv.lock
 uv run python manage.py migrate
 uv run python manage.py seed_data # aman diulang, tidak menggandakan data
-uv run python manage.py createsuperuser   # akun staf untuk dashboard & admin
+uv run python manage.py createsuperuser   # akun untuk Django Admin
 uv run python manage.py runserver        # http://localhost:8000
 uv run python manage.py test core        # 15 pengujian
 ```
@@ -128,6 +128,11 @@ npm run build                     # hasil di frontend/dist
 
 ```bash
 docker compose up --build
+```
+
+Setelah ketiga layanan berjalan, buka terminal kedua di folder proyek:
+
+```bash
 docker compose exec api uv run python manage.py seed_data
 docker compose exec api uv run python manage.py createsuperuser
 ```
@@ -135,8 +140,37 @@ docker compose exec api uv run python manage.py createsuperuser
 - Frontend: http://localhost:3000
 - API: http://localhost:8000/api/
 - Dokumentasi: http://localhost:8000/api/docs/
+- Admin: http://localhost:8000/admin/
 
 Layanan: `db` (PostgreSQL 17 dengan healthcheck dan named volume `db-data`), `api` (Gunicorn, `migrate` otomatis saat start, volume `media-data`), dan `web` (nginx, multi-stage build). Data dan gambar tetap ada setelah `docker compose down` lalu `up` karena memakai named volume. Hapus volume hanya dengan `docker compose down -v`.
+
+### Mengecek database dan layanan
+
+Jalankan perintah Docker dari folder yang berisi `compose.yaml`. Docker Desktop harus terpasang dan berjalan. Jika `docker` tidak dikenali, buka kembali terminal setelah pemasangan.
+
+```powershell
+docker compose ps
+docker compose logs --tail=50 api db web
+docker compose exec api python manage.py showmigrations
+```
+
+`ps` memperlihatkan status dan port layanan; `logs` menunjukkan aktivitas/kesalahan; `[X]` di `showmigrations` menandakan perubahan struktur database sudah diterapkan. Di Docker Desktop, buka **Containers**, pilih proyek, lalu pilih `web`, `api`, atau `db` untuk melihat log masing-masing.
+
+Untuk membaca tabel PostgreSQL langsung:
+
+```powershell
+docker compose exec db psql -U masjid -d masjid
+```
+
+Di dalam `psql`, ketik `\dt` untuk daftar tabel, `SELECT id, nama FROM core_profil;` untuk identitas masjid, lalu `\q` untuk keluar. Port PostgreSQL hanya dipakai antar-container dan tidak dibuka ke laptop.
+
+Tanpa Docker dan tanpa `DATABASE_URL`, Django memakai file `backend/db.sqlite3`. Untuk memastikan jenis database dari folder `backend`:
+
+```powershell
+uv run python manage.py shell -c "from django.db import connection; print(connection.vendor); print(connection.introspection.table_names())"
+```
+
+Data paling mudah dilihat/diedit lewat Django Admin. **SQLite lokal dan PostgreSQL Docker adalah dua database berbeda**: isi, unggahan, dan akun admin lokal tidak otomatis ikut masuk ke Docker. `seed_data` mengisi data awal di database yang sedang dipakai; `createsuperuser` membuat akun pada database tersebut. Jangan gunakan `docker compose down -v` jika ingin mempertahankan data karena opsi `-v` menghapus volume.
 
 ## Endpoint API
 
@@ -189,12 +223,12 @@ Contoh lengkap ada di `backend/.env.example` dan `frontend/.env.example`. Tidak 
 - **Tempat penyimpanan.** Access dan refresh token disimpan di `sessionStorage` browser (`frontend/src/lib/api.ts`). Token ikut hilang saat tab ditutup dan tidak dibagikan antartab. Token dikirim di header `Authorization: Bearer`, bukan cookie, karena frontend dan API berada di domain berbeda.
 - **Risiko XSS.** Setiap skrip yang berhasil dijalankan di halaman (misalnya dari HTML yang tidak aman) dapat membaca `sessionStorage` dan mencuri token. Mitigasi di proyek ini: React meng-escape isi teks secara otomatis, tidak memakai `dangerouslySetInnerHTML`, nginx mengirim `X-Content-Type-Options: nosniff`, dan frontend hanya memuat skrip dari domainnya sendiri. Batas risiko tetap ada, sehingga pengurus perlu memakai perangkat yang aman.
 - **Alternatif yang lebih aman.** Refresh token dapat dipindah ke cookie `HttpOnly` + `Secure` + `SameSite` dengan endpoint refresh di domain API. Ini belum diterapkan karena tugas meminta token di header.
-- **Token kedaluwarsa.** Saat API menjawab 401, frontend mencoba `POST /api/auth/token/refresh/` satu kali lalu mengulang permintaan. Jika refresh juga gagal, token dihapus dan pengguna diarahkan ke `/masuk` dengan pesan "Sesi Anda telah berakhir". Keluar manual menghapus kedua token.
+- **Token kedaluwarsa.** Klien API menyediakan refresh satu kali untuk permintaan bertoken. Jika refresh gagal, token dihapus dan permintaan menghasilkan pesan "Sesi Anda telah berakhir". Halaman login dan kelola frontend sudah dihapus; pengelolaan website sekarang memakai sesi/cookie Django Admin. Endpoint JWT tetap tersedia bagi klien API.
 
 ## Keamanan lain
 
 - Validasi input di serializer (panjang minimal judul, isi, pesan; format email).
-- Gambar dibatasi 2 MB dan hanya JPG, PNG, atau WEBP. Validasi dilakukan di frontend dan backend.
+- Gambar dibatasi 2 MB dan hanya JPG, PNG, atau WEBP. Validasi dilakukan di backend.
 - Formulir kontak dibatasi 5 pesan per jam per IP (`PesanIPThrottle`).
 - Permission khusus `IsStafTerautentikasi`. Endpoint kelola tidak dapat diakses publik.
 - Pesan masuk bersifat baca-saja di Django Admin.
@@ -225,7 +259,7 @@ Akun demo **tidak disimpan di GitHub**. Akun dibuat lokal dengan `createsuperuse
 4. Isi environment variable di dashboard platform. Jangan menaruh nilai rahasia di repositori.
 5. Pastikan `CORS_ALLOWED_ORIGINS` hanya berisi domain frontend.
 6. Jalankan `seed_data` pada database produksi, lalu buat akun staf.
-7. Verifikasi HTTPS, `/api/docs/`, login `/kelola`, dan pengiriman pesan.
+7. Verifikasi HTTPS, `/api/docs/`, login Django Admin `/admin/`, dan pengiriman pesan.
 
 > **[PERLU DIISI setelah deployment]:**
 > - Registrar dan nama domain yang didaftarkan
@@ -241,7 +275,7 @@ Akun demo **tidak disimpan di GitHub**. Akun dibuat lokal dengan `createsuperuse
 
 - Backend: model, serializer, ViewSet dan Router, pagination, pencarian, filter agenda, permission, throttling, JWT, drf-spectacular, Django Admin dengan tema hijau, `seed_data` yang idempotent, dan modul Unduhan.
 - Pengujian: 17 test `APITestCase` lulus (`uv run python manage.py test core`).
-- Frontend: seluruh halaman publik (Beranda, Profil, Program, Berita, Agenda, Jadwal Sholat, Kontak), `/masuk`, dan `/kelola` dengan CRUD berita, unggah gambar, daftar pesan, tandai sudah dibaca, dan keluar. `npm run build` berhasil.
+- Frontend: seluruh halaman publik (Beranda, Profil, Program, Berita, Agenda, Jadwal Sholat, Kontak). Pengelolaan konten menggunakan Django Admin melalui ikon gembok di footer. `npm run build` berhasil.
 - CI: GitHub Actions menjalankan `manage.py check`, tes backend, dan build frontend pada setiap push.
 
 **Belum dikerjakan atau belum diverifikasi**
@@ -249,13 +283,11 @@ Akun demo **tidak disimpan di GitHub**. Akun dibuat lokal dengan `createsuperuse
 - Docker belum diuji pada lingkungan pengerjaan karena Docker tidak tersedia. Jalankan `docker compose up --build` untuk memverifikasi.
 - Deployment, domain, dan HTTPS belum dilakukan. Tidak ada URL produksi yang aktif.
 - Object storage untuk media produksi belum diintegrasikan. Gambar dan dokumen masih disimpan di volume.
-- Sinkronisasi berita otomatis seperti `sync_news` di PCM belum dibuat. Berita hanya diisi dari dashboard agar tidak ada berita yang diambil dari sumber yang belum diverifikasi.
+- Sinkronisasi berita otomatis seperti `sync_news` di PCM belum dibuat. Berita diisi melalui Django Admin.
 - Foto masjid dan foto pengurus belum ada. Gambar hanya boleh diisi dari sumber yang memiliki izin dan wajib dikreditkan.
 - Data tentang, sejarah, visi, misi, kontak, jam layanan, dan statistik belum tersedia dan perlu diperoleh dari pengurus.
 - Organisasi induk tetap "Belum tersedia" sampai terverifikasi.
-- Logo Muhammadiyah dimuat dari Wikimedia Commons. Untuk produksi, simpan berkas resminya secara lokal tanpa modifikasi.
 
 ## Lisensi dan atribusi
 
-- Logo Muhammadiyah: K. H. Siradj Dahlan, vektor oleh Hibensis, via Wikimedia Commons, lisensi CC BY-SA 4.0 (ditampilkan di footer).
 - Website ini dibuat untuk tugas kuliah Pemrograman Web berbasis Framework, bukan website resmi Masjid An-Nur Tanjung Anom.

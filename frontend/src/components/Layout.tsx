@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { api } from "../lib/api";
+import { ADMIN_URL, api } from "../lib/api";
 import type { Profil, Tautan } from "../lib/types";
 import { useData } from "../lib/hooks";
 import { BELUM } from "../lib/format";
@@ -111,12 +111,13 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="container footer-grid">
-        <div>
+        <div className="footer-identity">
+          <span className="footer-eyebrow">Rumah ibadah · Ruang kebersamaan</span>
           <h3>Masjid An-Nur Tanjung Anom</h3>
           <p>{profil?.alamat && profil.alamat !== BELUM ? profil.alamat : "Alamat: " + BELUM}</p>
           <p>Telepon: {profil?.telepon ?? BELUM}</p>
         </div>
-        <div>
+        <div className="footer-links">
           <h3>Tautan terkait</h3>
           <ul className="plain-list">
             {(tautan ?? []).map((t) => (
@@ -125,36 +126,21 @@ function Footer() {
             {tautan && tautan.length === 0 && <li>{BELUM}</li>}
           </ul>
         </div>
-        <div>
-          <h3>Logo & atribusi</h3>
-          <div className="logo-muhammadiyah">
-            <img
-              src="https://commons.wikimedia.org/wiki/Special:FilePath/Muhammadiyah.svg"
-              alt="Logo Muhammadiyah"
-              width="56"
-              height="56"
-              loading="lazy"
-            />
-          </div>
-          <p className="small">
-            Logo Muhammadiyah: K. H. Siradj Dahlan, vektor oleh Hibensis, via Wikimedia Commons,
-            lisensi CC BY-SA 4.0
-          </p>
-        </div>
       </div>
+      <div className="container footer-wordmark" aria-hidden="true">AN-NUR</div>
       <div className="container footer-note">
         <p>
           Website ini dibuat untuk tugas kuliah Pemrograman Web berbasis Framework, bukan website resmi
           Masjid An-Nur Tanjung Anom.
         </p>
         <div className="footer-copyright-row">
-          <p className="small">© {new Date().getFullYear()} · Dibuat dengan Django REST Framework dan React.</p>
-          <Link to="/masuk" className="admin-lock-btn" title="Masuk ke dashboard pengurus" aria-label="Masuk ke dashboard pengurus">
-            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <p className="small">© {new Date().getFullYear()} Masjid An-Nur Tanjung Anom</p>
+          <a href={ADMIN_URL} className="admin-lock-btn" title="Masuk ke admin" aria-label="Masuk ke admin">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
               <path d="M7 11V7a5 5 0 0 1 10 0v4" />
             </svg>
-          </Link>
+          </a>
         </div>
       </div>
     </footer>

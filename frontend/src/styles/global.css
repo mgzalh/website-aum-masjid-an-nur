@@ -190,8 +190,6 @@ th { color: var(--emerald-800); font-size: .85rem; text-transform: uppercase; le
 .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 2rem; }
 .footer-note { border-top: 1px solid rgba(255,255,255,.12); margin-top: 2rem; padding-block: 1.2rem; font-size: .88rem; }
 .footer-note p { margin-bottom: .3rem; }
-.logo-muhammadiyah { background: #fff; width: 72px; padding: 6px; border-radius: 8px; margin-bottom: .6rem; }
-.logo-muhammadiyah img { width: 56px; height: 56px; object-fit: contain; }
 
 /* Responsive */
 @media (max-width: 860px) {
@@ -211,7 +209,7 @@ th { color: var(--emerald-800); font-size: .85rem; text-transform: uppercase; le
   * { animation: none !important; transition: none !important; }
 }
 
-/* Ikon gembok ke panel kelola (footer) */
+/* Ikon gembok ke Django Admin */
 .footer-copyright-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .admin-lock-btn { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: #d6e7df; opacity: .6; transition: opacity .15s, background .15s; }
 .admin-lock-btn:hover { opacity: 1; background: rgba(255,255,255,.12); }

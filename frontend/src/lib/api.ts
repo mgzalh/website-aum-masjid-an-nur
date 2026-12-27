@@ -6,6 +6,7 @@
  * bagian "Penyimpanan token" untuk risiko XSS dan penanganan kedaluwarsa.
  */
 const BASE_URL = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
+export const ADMIN_URL = `${BASE_URL}/admin/`;
 
 const KUNCI_ACCESS = "an-nur:access";
 const KUNCI_REFRESH = "an-nur:refresh";
