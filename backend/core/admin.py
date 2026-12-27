@@ -15,7 +15,7 @@ class ProfilAdmin(admin.ModelAdmin):
     list_filter = ["jenis"]
     fieldsets = (
         ("Identitas", {"fields": ("nama", "nama_singkat", "jenis", "organisasi_induk", "tagline")}),
-        ("Profil", {"fields": ("tentang", "sejarah", "visi", "misi")}),
+        ("Deskripsi & sejarah masjid", {"fields": ("tentang", "sejarah")}),
         ("Kontak & lokasi", {"fields": ("alamat", "wilayah", "telepon", "email", "jam_layanan",
                                         "latitude", "longitude", "tautan_peta")}),
         ("Gambar & statistik", {"fields": ("gambar_utama",

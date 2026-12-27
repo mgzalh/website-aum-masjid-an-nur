@@ -63,7 +63,7 @@ function tersedia(teks: string) {
 }
 
 export default function Profil() {
-  useMeta("Profil | Masjid An-Nur Tanjung Anom", "Tentang, sejarah, visi, misi, dan susunan pengurus Masjid An-Nur Tanjung Anom.");
+  useMeta("Profil | Masjid An-Nur Tanjung Anom", "Deskripsi, sejarah, dan susunan pengurus Masjid An-Nur Tanjung Anom.");
   const profil = useData<TipeProfil>(() => api<TipeProfil>("/api/profil/"), []);
   const pengurus = useData(() => ambilPengurus(), []);
 
@@ -75,8 +75,7 @@ export default function Profil() {
     ["Organisasi induk", p.organisasi_induk],
     ["Wilayah", p.wilayah],
   ];
-  const rincian = [["Sejarah", p.sejarah], ["Visi", p.visi], ["Misi", p.misi]];
-  const kosong = [...identitas, ["Deskripsi masjid", p.tentang], ...rincian]
+  const kosong = identitas
     .filter(([, isi]) => !tersedia(isi)).map(([label]) => label.toLowerCase());
 
   return (
@@ -85,8 +84,8 @@ export default function Profil() {
       <section className="container profile-overview" aria-labelledby="tentang-masjid">
         <div className="profile-intro">
           <div>
-            <h2 id="tentang-masjid">Tentang masjid</h2>
-            {tersedia(p.tentang) && <p className="profile-text">{p.tentang}</p>}
+            <h2 id="tentang-masjid">Deskripsi masjid</h2>
+            <p className="profile-text">{tersedia(p.tentang) ? p.tentang : "Deskripsi masjid belum tersedia."}</p>
             <dl className="profile-facts">
               {identitas.filter(([, isi]) => tersedia(isi)).map(([label, isi]) => (
                 <div key={label}><dt>{label}</dt><dd>{isi}</dd></div>
@@ -96,14 +95,10 @@ export default function Profil() {
           <img className="profile-photo" src="/images/masjid-an-nur-siang.jpeg"
             alt="Halaman depan Masjid An-Nur Tanjung Anom pada siang hari" />
         </div>
-        {rincian.filter(([, isi]) => tersedia(isi)).map(([judul, isi]) => (
-          <section className="profile-detail" key={judul}>
-            <h3>{judul}</h3>
-            {judul === "Misi"
-              ? <ol>{isi.split("\n").map(m => m.trim()).filter(Boolean).map((m, i) => <li key={i}>{m}</li>)}</ol>
-              : <p className="profile-text">{isi}</p>}
-          </section>
-        ))}
+        <section className="profile-detail">
+          <h3>Sejarah masjid</h3>
+          <p className="profile-text">{tersedia(p.sejarah) ? p.sejarah : "Sejarah masjid belum tersedia."}</p>
+        </section>
         {kosong.length > 0 && <p className="profile-note">Belum tersedia: {kosong.join(", ")}.</p>}
       </section>
       <section className="container org-section" aria-labelledby="susunan-pengurus">

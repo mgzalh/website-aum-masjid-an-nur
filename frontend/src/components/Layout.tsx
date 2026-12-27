@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { api } from "../lib/api";
 import type { Profil, Tautan } from "../lib/types";
@@ -17,7 +17,31 @@ const MENU = [
 
 export function Layout() {
   const [menuBuka, setMenuBuka] = useState(false);
+  const menuRef = useRef<HTMLElement>(null);
+  const [penanda, setPenanda] = useState({ left: 0, width: 0, top: 0, height: 0 });
   const location = useLocation();
+
+  function tandaiMenu(link: HTMLElement | null) {
+    if (!link) return;
+    setPenanda({ left: link.offsetLeft, top: link.offsetTop, width: link.offsetWidth, height: link.offsetHeight });
+  }
+  function tandaiAktif() {
+    tandaiMenu(menuRef.current?.querySelector<HTMLElement>('a[aria-current="page"]') ?? null);
+  }
+  useLayoutEffect(() => {
+    const menu = menuRef.current;
+    if (!menu) return;
+    const perbarui = () => {
+      const aktif = menu.querySelector<HTMLElement>('a[aria-current="page"]');
+      if (aktif) tandaiMenu(aktif);
+      else setPenanda({ left: 0, top: 0, width: 0, height: 0 });
+    };
+    perbarui();
+    const observer = new ResizeObserver(perbarui);
+    observer.observe(menu);
+    menu.querySelectorAll("a").forEach(link => observer.observe(link));
+    return () => observer.disconnect();
+  }, [location.pathname, menuBuka]);
 
   useEffect(() => {
     setMenuBuka(false);
@@ -26,7 +50,12 @@ export function Layout() {
 
   return (
     <div className="app">
-      <header className="navbar">
+      <header className="navbar floating-navbar" onKeyDown={event => {
+        if (event.key === "Escape") {
+          setMenuBuka(false);
+          menuRef.current?.parentElement?.querySelector<HTMLButtonElement>(".menu-toggle")?.focus();
+        }
+      }}>
         <div className="container navbar-inner">
           <Link to="/" className="brand" aria-label="Beranda Masjid An-Nur">
             <span className="brand-mark" aria-hidden="true">☪</span>
@@ -43,9 +72,18 @@ export function Layout() {
           >
             {menuBuka ? "Tutup" : "Menu"}
           </button>
-          <nav id="menu-utama" className={`nav-links ${menuBuka ? "open" : ""}`} aria-label="Menu utama">
+          <nav ref={menuRef} id="menu-utama" className={`nav-links ${menuBuka ? "open" : ""}`} aria-label="Menu utama"
+            onMouseLeave={tandaiAktif} onBlur={event => {
+              if (!event.currentTarget.contains(event.relatedTarget)) tandaiAktif();
+            }}>
+            <span className="nav-indicator" aria-hidden="true" style={{
+              transform: `translate(${penanda.left}px, ${penanda.top}px)`,
+              width: penanda.width, height: penanda.height,
+            }} />
             {MENU.map((m) => (
-              <NavLink onClick={() => setMenuBuka(false)} key={m.to} to={m.to} end={m.to === "/"}>{m.label}</NavLink>
+              <NavLink onMouseEnter={event => tandaiMenu(event.currentTarget)}
+                onFocus={event => tandaiMenu(event.currentTarget)}
+                onClick={() => setMenuBuka(false)} key={m.to} to={m.to} end={m.to === "/"}>{m.label}</NavLink>
             ))}
           </nav>
         </div>
