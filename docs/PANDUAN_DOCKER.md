@@ -10,6 +10,8 @@ Docker membungkus aplikasi beserta kebutuhannya. Proyek ini menjalankan tiga lay
 
 File gambar QRIS berada di `media-data`; informasi program dan nama berkasnya berada di PostgreSQL. Kedua volume tetap ada saat container dihentikan atau dibuat ulang.
 
+Konfigurasi sudah [lulus pengujian Docker di GitHub](https://github.com/mgzalh/website-aum-masjid-an-nur/actions/runs/52202882359): build bersih, pengujian backend memakai PostgreSQL, CSS admin dengan `DEBUG=False`, dan persistensi data/gambar setelah container dibuat ulang. Pada laptop pengerjaan, drive C penuh sehingga Docker lokal belum berhasil dijalankan; lokasi disk belum diubah.
+
 ## Menjalankan pertama kali
 
 1. Buka Docker Desktop dan tunggu mesinnya siap.

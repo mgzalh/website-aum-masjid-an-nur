@@ -280,10 +280,11 @@ Akun demo **tidak disimpan di GitHub**. Akun dibuat lokal dengan `createsuperuse
 - Pengujian: 27 test lulus (`uv run python manage.py test core`), termasuk publikasi donasi, validasi metode, unggah QRIS lewat admin, dan inisialisasi yang mempertahankan data lama.
 - Frontend: seluruh halaman publik (Beranda, Profil, Program, Berita, Agenda, Jadwal Sholat, Donasi, Kontak). Pengelolaan konten menggunakan Django Admin melalui ikon gembok di footer. `npm run build` berhasil. Donasi mendukung salin nomor, QRIS ukuran asli, dan kontak WhatsApp dari data admin; tidak memproses transaksi otomatis.
 - CI: GitHub Actions menjalankan `manage.py check`, tes backend, dan build frontend pada setiap push.
+- Docker: [pengujian GitHub Actions berhasil](https://github.com/mgzalh/website-aum-masjid-an-nur/actions/runs/52202882359) dari checkout bersih: build tiga layanan, tes backend dengan PostgreSQL, API/halaman Donasi, CSS admin dengan `DEBUG=False`, proses non-root, serta data/gambar yang tetap ada setelah `down` lalu `up` tanpa menghapus volume.
 
 **Belum dikerjakan atau belum diverifikasi**
 
-- Konfigurasi Compose sudah divalidasi; build Docker lokal sedang terhalang drive C penuh (`input/output error` / `read-only file system`). Runtime container dan persistensi belum terverifikasi sampai penyimpanan diperbaiki.
+- Docker lokal pada laptop pengerjaan masih terhalang drive C penuh (`input/output error` / `read-only file system`). Pemindahan lokasi penyimpanan global Docker belum dilakukan dan menunggu persetujuan pengguna; pengujian runtime/persistensi di runner GitHub sudah lulus.
 - Deployment, domain, dan HTTPS belum dilakukan. Tidak ada URL produksi yang aktif.
 - Object storage untuk media produksi belum diintegrasikan. Gambar dan dokumen masih disimpan di volume.
 - Sinkronisasi berita otomatis seperti `sync_news` di PCM belum dibuat. Berita diisi melalui Django Admin.
