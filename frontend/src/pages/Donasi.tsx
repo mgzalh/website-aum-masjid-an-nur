@@ -53,17 +53,27 @@ export default function Donasi() {
     <section className="donasi-hero">
       <div className="container donasi-hero-grid">
         <div><span className="donasi-eyebrow">Donasi & infak</span><h1>Satu niat baik.<br /><em>Banyak manfaat.</em></h1>
-          <p>Berbagi untuk memakmurkan masjid dan membantu sesama. Temukan tujuan donasi yang ingin Anda dukung.</p>
+          <p>Salurkan dukungan melalui QRIS atau rekening BSI. Rincian program dan pilihan pembayaran lainnya tersedia di bawah.</p>
           <a className="btn donasi-cta" href="#program-donasi">Lihat program donasi <span aria-hidden="true">↗</span></a>
         </div>
-        <figure><img src="/images/donasi-masjid-an-nur.jpg" alt="Pembangunan Masjid An-Nur Tanjung Anom" /><figcaption>Dari jamaah, untuk kebaikan bersama.</figcaption></figure>
+        <div className="donasi-hero-payments" aria-label="Pilihan pembayaran donasi">
+          <figure className="donasi-payment-poster donasi-payment-poster-qris">
+            <figcaption><span>PINDAI & BERBAGI</span><strong>Donasi melalui QRIS</strong></figcaption>
+            <img src="/images/qris-annur.png" alt="Kode QRIS Masjid An-Nur Tanjung Anom" />
+          </figure>
+          <figure className="donasi-payment-poster donasi-payment-poster-bank">
+            <figcaption><span>TRANSFER BANK</span><strong>Rekening BSI Masjid An-Nur</strong></figcaption>
+            <img src="/images/rekening-bsi-annur.png" alt="Informasi kontak pengurus dan rekening BSI Masjid An-Nur Tanjung Anom" />
+            <p className="donasi-bank-account"><strong>No. Rekening BSI: 6465656555</strong><span>Atas nama Masjid An-Nur Tanjung Anom</span></p>
+          </figure>
+        </div>
       </div>
     </section>
     <div className="container section" id="program-donasi">
       <div className="donasi-section-heading"><span className="donasi-eyebrow">Ruang berbagi</span><h2>Pilih tujuan kebaikan Anda</h2><p>Informasi program dan rekening dikelola oleh pengurus masjid.</p></div>
       {loading && <Loading teks="Memuat program donasi…" />}
       {error && <ErrorState pesan={error} onCoba={muat} />}
-      {!loading && !error && data?.length === 0 && <div className="donasi-empty"><span aria-hidden="true">✦</span><h3>Informasi donasi sedang disiapkan</h3><p>Program dan pilihan pembayaran akan tampil di sini setelah diterbitkan oleh pengurus. Untuk informasi infak, silakan hubungi masjid.</p><Link className="btn btn-outline" to="/kontak">Hubungi pengurus ↗</Link></div>}
+      {!loading && !error && data?.length === 0 && <div className="donasi-empty"><span aria-hidden="true">✦</span><h3>Program donasi khusus belum tersedia</h3><p>Anda tetap dapat menyalurkan infak melalui QRIS atau rekening BSI yang tertera di atas. Untuk informasi lebih lanjut, silakan hubungi pengurus.</p><Link className="btn btn-outline" to="/kontak">Hubungi pengurus ↗</Link></div>}
       {!loading && !error && pilihan && <div className="donasi-layout">
         <aside className="donasi-programs" aria-label="Pilih program donasi">
           {data?.map((program, index) => <button type="button" key={program.id} className={`donasi-program ${pilihan.id === program.id ? "selected" : ""}`} aria-pressed={pilihan.id === program.id} onClick={() => setParams({ program: String(program.id) }, { preventScrollReset: true })}>

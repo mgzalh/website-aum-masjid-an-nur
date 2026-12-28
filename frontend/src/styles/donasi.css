@@ -6,9 +6,16 @@
 .donasi-hero p { max-width:31rem; color:var(--muted); line-height:1.8; }
 .donasi-cta { margin-top:1rem; background:var(--emerald-900); color:#fff9eb; gap:1.8rem; }
 .donasi-cta:hover { background:var(--emerald-800); color:white; }
-.donasi-hero figure { margin:0; }
-.donasi-hero figure img { width:100%; height:clamp(220px,24vw,330px); object-fit:cover; object-position:center; border-radius:46% 46% 5px 5px; }
-.donasi-hero figcaption { font:italic 1rem var(--display); text-align:center; color:var(--muted); margin-top:.8rem; }
+.donasi-hero-payments { display:grid; gap:1rem; }
+.donasi-payment-poster { margin:0; padding:1rem; background:#fff; border:1px solid var(--border); border-radius:8px; box-shadow:0 6px 18px rgba(6,59,44,.07); }
+.donasi-payment-poster figcaption { display:grid; gap:.25rem; margin-bottom:.7rem; }
+.donasi-payment-poster figcaption span { color:#806334; font-size:.62rem; font-weight:650; letter-spacing:.14em; }
+.donasi-payment-poster figcaption strong { color:var(--emerald-900); font:600 1rem/1.3 var(--font); }
+.donasi-payment-poster img { display:block; width:100%; object-fit:contain; background:#fff; border-radius:4px; }
+.donasi-payment-poster-qris img { height:clamp(230px,26vw,310px); }
+.donasi-payment-poster-bank img { height:clamp(125px,17vw,190px); }
+.donasi-bank-account { display:grid; gap:.2rem; margin:.7rem 0 0; color:var(--muted); font-size:.78rem; line-height:1.5; }
+.donasi-bank-account strong { color:var(--emerald-900); }
 #program-donasi { scroll-margin-top:1rem; }
 .donasi-section-heading { margin-bottom:2rem; }
 .donasi-section-heading h2 { margin-bottom:.65rem; }
@@ -53,4 +60,4 @@
 .donasi-empty > span { display:block; color:#9f7a3d; font-size:2rem; margin-bottom:1rem; }.donasi-empty p { max-width:36rem; margin:1rem auto 1.5rem; line-height:1.8; color:var(--muted); }
 .donasi-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; list-style:none; padding:2rem 0 0; margin:2.5rem 0 0; border-top:1px solid var(--border); }
 .donasi-steps li { display:flex; gap:1rem; }.donasi-steps li > span { color:#92703b; font:italic 1.4rem var(--display); }.donasi-steps h3 { font-size:1.2rem; }.donasi-steps p { color:var(--muted); font-size:.85rem; line-height:1.7; margin-bottom:0; }
-@media(max-width:760px) { .donasi-hero-grid,.donasi-layout { grid-template-columns:1fr; }.donasi-hero figure { max-width:420px; }.donasi-hero figure img { height:210px; }.donasi-steps { grid-template-columns:1fr; gap:1.4rem; }.donasi-program { padding:1.2rem; } }
+@media(max-width:760px) { .donasi-hero-grid,.donasi-layout { grid-template-columns:1fr; }.donasi-hero-payments { width:100%; max-width:480px; margin-inline:auto; }.donasi-steps { grid-template-columns:1fr; gap:1.4rem; }.donasi-program { padding:1.2rem; } }
