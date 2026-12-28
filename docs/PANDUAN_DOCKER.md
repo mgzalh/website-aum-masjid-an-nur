@@ -75,7 +75,7 @@ docker compose exec api python manage.py shell -c "from django.db import connect
 
 Ketiga layanan seharusnya `Up` / `healthy`, migrasi bertanda `[X]`, dan jenis database `postgresql`. Di Docker Desktop → **Containers**, buka grup proyek untuk melihat tiga layanan dan lognya.
 
-Cara termudah membaca/mengubah isi database adalah melalui admin. Untuk melihat tabel langsung:
+Data paling mudah dilihat/diedit lewat admin. Untuk melihat tabel langsung:
 
 ```powershell
 docker compose exec db psql -U masjid -d masjid
@@ -91,6 +91,21 @@ SELECT id, nama, jenis, aktif FROM core_metodedonasi;
 ```
 
 PostgreSQL tidak dibuka ke port publik laptop; akses melalui layanan `db` ini.
+
+## Berbagi database antar-laptop (Neon / Supabase)
+
+Secara bawaan, `compose.yaml` memakai database PostgreSQL lokal di masing-masing laptop (`db-data`), sehingga perubahan lewat Admin tidak ikut terkirim lewat GitHub. Agar dua anggota kelompok melihat dan mengedit database yang sama:
+
+1. Buat satu database PostgreSQL gratis di **Neon** atau **Supabase** (cukup satu orang yang membuat).
+2. Salin connection string PostgreSQL-nya (format `postgresql://...` atau `postgres://...`, sertakan `?sslmode=require`; pada Supabase, gunakan mode **Session** / port `5432` atau URL langsung).
+3. Di laptop masing-masing, salin `.env.example` menjadi `.env` di folder utama proyek lalu isi baris:
+   ```dotenv
+   DATABASE_URL=postgres://USER:PASSWORD@HOST:5432/DBNAME?sslmode=require
+   ```
+   Bagikan nilai `DATABASE_URL` itu kepada rekan tim lewat chat pribadi. **Jangan pernah meng-commit `.env` atau menaruh `DATABASE_URL` di GitHub.**
+4. Jalankan ulang `docker compose up -d --wait`. Layanan `api` otomatis menjalankan migrasi dan `seed_data` awal ke database bersama tersebut, dan akun `createsuperuser` cukup dibuat sekali untuk dipakai bersama.
+
+Jika `DATABASE_URL` tidak diisi (seperti pada hasil clone bersih), Docker otomatis kembali memakai container `db` PostgreSQL lokal. Catatan: gambar yang diunggah lewat Admin (QRIS/foto berita) masih disimpan di volume lokal laptop pengunggah sampai object storage produksi diintegrasikan.
 
 ## Mematikan dan menyalakan kembali
 

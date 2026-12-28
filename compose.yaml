@@ -23,7 +23,7 @@ services:
       - path: ./backend/.env
         required: false
     environment:
-      DATABASE_URL: postgres://masjid:${POSTGRES_PASSWORD:-masjid-dev-only}@db:5432/masjid
+      DATABASE_URL: ${DATABASE_URL:-postgres://masjid:${POSTGRES_PASSWORD:-masjid-dev-only}@db:5432/masjid}
       SECRET_KEY: ${DJANGO_SECRET_KEY:-docker-local-demo-only-change-before-deploy}
       DEBUG: "False"
       ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1,api}
