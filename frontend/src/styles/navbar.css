@@ -63,7 +63,7 @@ html { scroll-padding-top: 90px; }
   border-radius: 999px;
   min-height: 42px;
 }
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .floating-navbar .navbar-inner { flex-wrap: wrap; gap: .65rem; padding: 12px 0; }
   .floating-navbar .menu-toggle { display: inline-block; }
   .floating-navbar .nav-links {

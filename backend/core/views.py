@@ -1,5 +1,5 @@
 from django.utils import timezone
-from django.db.models import Q
+from django.db.models import Q, Prefetch
 from rest_framework import mixins, status, viewsets
 from rest_framework.exceptions import ValidationError
 from rest_framework.filters import SearchFilter
@@ -9,12 +9,13 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
-from .models import Agenda, Berita, Dokumen, Layanan, Pengurus, Pesan, Profil, TautanTerkait
+from .models import Agenda, Berita, Dokumen, Donasi, MetodeDonasi, Layanan, Pengurus, Pesan, Profil, TautanTerkait
 from .pagination import BeritaPagination
 from .permissions import IsStafTerautentikasi
 from .serializers import (
     AgendaSerializer,
     DokumenSerializer,
+    DonasiSerializer,
     BeritaDetailPublikSerializer,
     BeritaPublikSerializer,
     BeritaSerializer,
@@ -26,6 +27,15 @@ from .serializers import (
     TautanSerializer,
 )
 from .throttles import PesanIPThrottle
+
+
+class DonasiViewSet(viewsets.ReadOnlyModelViewSet):
+    serializer_class = DonasiSerializer
+    permission_classes = [AllowAny]
+    pagination_class = None
+    queryset = Donasi.objects.filter(aktif=True).prefetch_related(
+        Prefetch("metode", queryset=MetodeDonasi.objects.filter(aktif=True), to_attr="metode_publik")
+    )
 
 
 class ProfilView(RetrieveAPIView):

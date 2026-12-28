@@ -5,6 +5,7 @@ from rest_framework.routers import DefaultRouter
 from . import views
 
 router = DefaultRouter(trailing_slash=True)
+router.register("donasi", views.DonasiViewSet, basename="donasi")
 router.register("pengurus", views.PengurusViewSet, basename="pengurus")
 router.register("layanan", views.LayananViewSet, basename="layanan")
 router.register("berita", views.BeritaViewSet, basename="berita")

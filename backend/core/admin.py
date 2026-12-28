@@ -1,11 +1,42 @@
 from django.contrib import admin
 from django.contrib.admin import AdminSite
 
-from .models import Agenda, Berita, BeritaFoto, Dokumen, Layanan, Pengurus, Pesan, Profil, TautanTerkait
+from django.conf import settings
+from django.utils.html import format_html
+from .models import Agenda, Berita, BeritaFoto, Dokumen, Donasi, MetodeDonasi, Layanan, Pengurus, Pesan, Profil, TautanTerkait
 
 AdminSite.site_header = "Admin Masjid An-Nur Tanjung Anom"
 AdminSite.site_title = "Admin Website Masjid An-Nur"
 AdminSite.index_title = "Pengelolaan Konten"
+AdminSite.site_url = settings.FRONTEND_URL
+
+
+class MetodeDonasiInline(admin.StackedInline):
+    model = MetodeDonasi
+    extra = 0
+    fields = (("jenis", "nama"), "atas_nama", "nomor", "qris", "pratinjau_qris", "petunjuk", ("aktif", "urutan"))
+    readonly_fields = ["pratinjau_qris"]
+
+    @admin.display(description="Pratinjau QRIS")
+    def pratinjau_qris(self, obj):
+        if obj.qris:
+            return format_html('<a href="{}" target="_blank" rel="noopener"><img src="{}" alt="Pratinjau QRIS" style="max-width:180px;max-height:220px;object-fit:contain"></a>', obj.qris.url, obj.qris.url)
+        return "Simpan untuk melihat gambar yang diunggah."
+
+
+@admin.register(Donasi)
+class DonasiAdmin(admin.ModelAdmin):
+    list_display = ["judul", "kategori", "aktif", "urutan", "diperbarui"]
+    list_filter = ["aktif", "kategori"]
+    list_editable = ["aktif", "urutan"]
+    search_fields = ["judul", "ringkasan"]
+    fieldsets = (
+        ("Tentang program", {"fields": ("judul", "kategori", "ringkasan", "deskripsi", "gambar"),
+            "description": "Lengkapi tujuan donasi, lalu tambahkan pilihan pembayaran di bagian bawah."}),
+        ("Kontak konfirmasi", {"fields": ("nama_kontak", "whatsapp")}),
+        ("Publikasi", {"fields": ("aktif", "urutan")}),
+    )
+    inlines = [MetodeDonasiInline]
 
 
 @admin.register(Profil)

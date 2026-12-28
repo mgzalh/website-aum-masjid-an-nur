@@ -12,6 +12,7 @@ const MENU = [
   { to: "/berita", label: "Berita" },
   { to: "/agenda", label: "Agenda" },
   { to: "/jadwal-sholat", label: "Jadwal Sholat" },
+  { to: "/donasi", label: "Donasi" },
   { to: "/kontak", label: "Kontak" },
 ];
 

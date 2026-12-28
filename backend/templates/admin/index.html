@@ -1,0 +1,16 @@
+{% extends "admin/index.html" %}
+
+{% block content %}
+<section class="annur-welcome" aria-labelledby="welcome-title">
+  <div><span class="annur-eyebrow">Selamat datang kembali</span>
+  <h2 id="welcome-title">Assalamu’alaikum, {{ request.user.first_name|default:request.user.username }}.</h2>
+  <p>Rawat informasi masjid, kabarkan kegiatan, dan mudahkan jamaah berbagi kebaikan.</p></div>
+  {% if site_url %}<a class="annur-visit" href="{{ site_url }}">Lihat website ↗</a>{% endif %}
+</section>
+<nav class="annur-shortcuts" aria-label="Akses cepat">
+  {% if perms.core.view_donasi %}<a href="{% url 'admin:core_donasi_changelist' %}"><span>01 · Berbagi kebaikan</span><strong>Donasi & infak ↗</strong><small>Program, QRIS, dan rekening penerima</small></a>{% endif %}
+  {% if perms.core.add_berita %}<a href="{% url 'admin:core_berita_add' %}"><span>02 · Kabar jamaah</span><strong>Tulis berita ↗</strong><small>Cerita dan kegiatan terbaru masjid</small></a>{% endif %}
+  {% if perms.core.view_profil %}<a href="{% url 'admin:core_profil_changelist' %}"><span>03 · Mengenal masjid</span><strong>Perbarui profil ↗</strong><small>Deskripsi, sejarah, dan informasi kontak</small></a>{% endif %}
+</nav>
+{{ block.super }}
+{% endblock %}

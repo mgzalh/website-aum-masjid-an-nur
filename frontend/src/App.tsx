@@ -10,6 +10,7 @@ import Agenda from "./pages/Agenda";
 import Kontak from "./pages/Kontak";
 import NotFound from "./pages/NotFound";
 import JadwalSholat from "./pages/JadwalSholat";
+import Donasi from "./pages/Donasi";
 
 export default function App() {
   return (
@@ -25,6 +26,7 @@ export default function App() {
         <Route path="/jadwal-sholat" element={<JadwalSholat />} />
         <Route path="/unduhan" element={<Navigate replace to="/jadwal-sholat" />} />
         <Route path="/kontak" element={<Kontak />} />
+        <Route path="/donasi" element={<Donasi />} />
         <Route path="/masuk" element={<AdminRedirect />} />
         <Route path="/kelola" element={<AdminRedirect />} />
         <Route path="*" element={<NotFound />} />

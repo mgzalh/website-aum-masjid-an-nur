@@ -1,4 +1,5 @@
 from django.core.exceptions import ValidationError
+from django.core.validators import RegexValidator
 from django.db import models
 from django.utils import timezone
 
@@ -8,6 +9,74 @@ from .validators import validate_berkas_dokumen, validate_format_gambar, validat
 BELUM_TERSEDIA = "Belum tersedia"
 UNGGAH_GAMBAR = {"upload_to": "gambar/", "blank": True, "null": True,
                  "validators": [validate_ukuran_gambar, validate_format_gambar]}
+
+
+class Donasi(models.Model):
+    class Kategori(models.TextChoices):
+        MASJID = "masjid", "Infak masjid"
+        PEMBANGUNAN = "pembangunan", "Pembangunan"
+        KEMANUSIAAN = "kemanusiaan", "Kemanusiaan"
+        LAINNYA = "lainnya", "Kebaikan lainnya"
+
+    judul = models.CharField(max_length=180)
+    kategori = models.CharField(max_length=20, choices=Kategori.choices, default=Kategori.MASJID)
+    ringkasan = models.CharField(max_length=255)
+    deskripsi = models.TextField(blank=True, help_text="Jelaskan tujuan dan penggunaan donasi. Satu paragraf per baris.")
+    gambar = models.ImageField(**UNGGAH_GAMBAR)
+    nama_kontak = models.CharField(max_length=100, blank=True, verbose_name="nama pengurus / kontak")
+    whatsapp = models.CharField(max_length=16, blank=True, validators=[RegexValidator(
+        r"^(?:\+62|62|0)\d{8,13}$", "Gunakan nomor Indonesia, misalnya 08… atau 628… tanpa spasi.")],
+        help_text="Kontak resmi yang diizinkan untuk konfirmasi. Boleh dikosongkan.")
+    aktif = models.BooleanField(default=False, help_text="Centang untuk menampilkan program di halaman Donasi.")
+    urutan = models.PositiveIntegerField(default=0)
+    diperbarui = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["urutan", "id"]
+        verbose_name = "program donasi"
+        verbose_name_plural = "program donasi"
+
+    def __str__(self):
+        return self.judul
+
+
+class MetodeDonasi(models.Model):
+    class Jenis(models.TextChoices):
+        BANK = "bank", "Transfer bank"
+        EWALLET = "ewallet", "Dompet digital"
+        QRIS = "qris", "QRIS"
+        LAINNYA = "lainnya", "Metode lainnya"
+
+    donasi = models.ForeignKey(Donasi, on_delete=models.CASCADE, related_name="metode")
+    jenis = models.CharField(max_length=20, choices=Jenis.choices, default=Jenis.BANK)
+    nama = models.CharField(max_length=100, help_text="Nama bank atau penyedia, misalnya BSI, GoPay, atau QRIS masjid.")
+    atas_nama = models.CharField(max_length=150, help_text="Nama pemilik rekening atau penerima yang muncul saat pembayaran.")
+    nomor = models.CharField(max_length=80, blank=True, verbose_name="nomor rekening / HP")
+    qris = models.ImageField(**UNGGAH_GAMBAR, verbose_name="gambar QRIS",
+        help_text="Unggah QRIS asli dari pengurus (JPG/PNG/WEBP, maks. 2 MB).")
+    petunjuk = models.TextField(blank=True, help_text="Petunjuk tambahan untuk jamaah.")
+    aktif = models.BooleanField(default=True)
+    urutan = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["urutan", "id"]
+        verbose_name = "metode pembayaran donasi"
+        verbose_name_plural = "metode pembayaran donasi"
+
+    def clean(self):
+        super().clean()
+        errors = {}
+        if self.jenis in (self.Jenis.BANK, self.Jenis.EWALLET) and not self.nomor.strip():
+            errors["nomor"] = "Isi nomor rekening atau nomor dompet digital."
+        if self.jenis == self.Jenis.QRIS and not self.qris:
+            errors["qris"] = "Unggah gambar QRIS untuk metode ini."
+        if self.jenis == self.Jenis.LAINNYA and not self.petunjuk.strip():
+            errors["petunjuk"] = "Tuliskan cara berdonasi melalui metode ini."
+        if errors:
+            raise ValidationError(errors)
+
+    def __str__(self):
+        return f"{self.nama} — {self.atas_nama}"
 
 
 class BeritaQuerySet(models.QuerySet):

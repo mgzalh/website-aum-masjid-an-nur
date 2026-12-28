@@ -1,6 +1,22 @@
 from rest_framework import serializers
 
-from .models import Agenda, Berita, BeritaFoto, Dokumen, Layanan, Pesan, Profil, Pengurus, TautanTerkait
+from .models import Agenda, Berita, BeritaFoto, Dokumen, Donasi, MetodeDonasi, Layanan, Pesan, Profil, Pengurus, TautanTerkait
+
+
+class MetodeDonasiSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = MetodeDonasi
+        fields = ["id", "jenis", "nama", "atas_nama", "nomor", "qris", "petunjuk"]
+
+
+class DonasiSerializer(serializers.ModelSerializer):
+    kategori_label = serializers.CharField(source="get_kategori_display", read_only=True)
+    metode = MetodeDonasiSerializer(source="metode_publik", many=True, read_only=True)
+
+    class Meta:
+        model = Donasi
+        fields = ["id", "judul", "kategori", "kategori_label", "ringkasan", "deskripsi", "gambar",
+                  "nama_kontak", "whatsapp", "metode"]
 
 
 class ProfilSerializer(serializers.ModelSerializer):

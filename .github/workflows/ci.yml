@@ -33,3 +33,27 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start all services from a clean checkout
+        run: docker compose up -d --build --wait --wait-timeout 180
+      - name: Test backend with PostgreSQL
+        run: docker compose exec -T api python manage.py test core --noinput
+      - name: Check website, admin assets, and prepare persistence check
+        run: python scripts/check_docker.py prepare
+      - name: Recreate containers without removing volumes
+        run: |
+          docker compose down
+          docker compose up -d --wait --wait-timeout 180
+      - name: Verify data and uploaded image survive
+        run: python scripts/check_docker.py verify
+      - name: Show service logs on failure
+        if: failure()
+        run: docker compose logs --tail=100
+      - name: Clean up isolated CI containers and volumes
+        if: always()
+        run: docker compose down -v

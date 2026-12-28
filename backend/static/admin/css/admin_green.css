@@ -1,27 +1,87 @@
-/* Tema hijau panel admin, mengikuti palet emerald website masjid.
-   Dimuat dari templates/admin/base_site.html setelah CSS bawaan admin. */
-:root {
-  --header-bg: #065f46;
-  --header-color: #ecfdf5;
-  --header-branding-color: #fbf3d5;
-  --header-link-color: #ffffff;
-  --breadcrumbs-bg: #047857;
-  --breadcrumbs-fg: #d1fae5;
-  --breadcrumbs-link-fg: #ffffff;
-  --button-bg: #047857;
-  --button-hover-bg: #065f46;
-  --default-button-bg: #065f46;
-  --default-button-hover-bg: #047857;
-  --object-tools-bg: #047857;
-  --object-tools-hover-bg: #065f46;
-  --primary: #047857;
-  --secondary: #065f46;
-  --accent: #c9a227;
-  --primary-fg: #ffffff;
-  --link-fg: #047857;
-  --link-hover-color: #065f46;
-  --link-selected-fg: #047857;
-  --selected-bg: #d1fae5;
-  --selected-row: #ecfdf5;
+/* Tema An-Nur; formulir, aksesibilitas, dan permission bawaan Django tetap dipakai. */
+:root, html[data-theme="light"] {
+  --primary:#29634f; --secondary:#103c35; --accent:#ebc47f; --primary-fg:#fffdf7;
+  --body-bg:#f5f6f1; --body-fg:#273f36; --body-quiet-color:#607267; --body-loud-color:#103c35;
+  --header-bg:#103c35; --header-color:#e1e9df; --header-branding-color:#fff6df; --header-link-color:#fff6df;
+  --breadcrumbs-bg:#e8eee5; --breadcrumbs-fg:#4c6357; --breadcrumbs-link-fg:#205647;
+  --button-bg:#29634f; --button-hover-bg:#103c35; --default-button-bg:#103c35; --default-button-hover-bg:#29634f;
+  --object-tools-bg:#205647; --object-tools-hover-bg:#103c35;
+  --link-fg:#29634f; --link-hover-color:#906d35; --link-selected-fg:#103c35;
+  --hairline-color:#e1e6dc; --border-color:#d6ded1; --darkened-bg:#eef2e9;
+  --selected-bg:#e8eee0; --selected-row:#edf3e7; --annur-surface:#fffef9;
+  --font-family-primary:"Segoe UI",system-ui,sans-serif;
 }
-#site-name a { color: #fbf3d5; }
+html[data-theme="dark"] {
+  --primary:#78ad92; --secondary:#103c35; --accent:#ebc47f; --primary-fg:#fffdf7;
+  --body-bg:#13251f; --body-fg:#dde9df; --body-quiet-color:#afc5b6; --body-loud-color:#fff4da;
+  --header-bg:#0b3029; --header-color:#d6e6db; --header-branding-color:#fff6df; --header-link-color:#fff6df;
+  --breadcrumbs-bg:#1c352b; --breadcrumbs-fg:#c5d8c9; --breadcrumbs-link-fg:#f0cf97;
+  --button-bg:#29634f; --button-hover-bg:#38765e; --default-button-bg:#29634f; --default-button-hover-bg:#38765e;
+  --object-tools-bg:#29634f; --object-tools-hover-bg:#38765e;
+  --link-fg:#b0d9bb; --link-hover-color:#efd09c; --link-selected-fg:#efd09c;
+  --hairline-color:#314c3f; --border-color:#3c5748; --darkened-bg:#1c3228;
+  --selected-bg:#284837; --selected-row:#284837; --annur-surface:#1a3027;
+}
+#header { padding:22px 32px; gap:1.5rem; border-bottom:1px solid #ebc47f44; }
+#site-name { margin:0; }
+.annur-brand { display:flex; align-items:center; gap:12px; text-decoration:none; font:500 26px/1.1 Georgia,serif; }
+.annur-mark { display:grid; place-items:center; width:42px; height:48px; border:1px solid #ebc47f77; border-radius:24px 24px 6px 6px; color:#ebc47f; font:25px Georgia,serif; }
+.annur-brand small { display:block; margin-top:6px; font:10px/1.5 "Segoe UI",sans-serif; text-transform:uppercase; letter-spacing:.13em; color:#d7c398; }
+#user-tools { font-size:11px; line-height:1.8; letter-spacing:.035em; }
+div.breadcrumbs { padding:14px 32px; font-size:12px; border-bottom:1px solid var(--border-color); }
+#content { padding:30px 32px; }
+#content > h1 { font:500 30px/1.2 Georgia,serif; color:var(--body-loud-color); margin-bottom:24px; }
+.dashboard #content { width:auto; }
+.dashboard #content-main { min-width:0; }
+.annur-welcome { display:flex; justify-content:space-between; align-items:center; gap:1.5rem; padding:28px; margin-bottom:22px; background:#103c35; border-radius:12px; color:#f8f3e7; background-image:repeating-linear-gradient(90deg,transparent 0,transparent 99px,#ffffff06 99px,#ffffff06 100px); }
+.annur-eyebrow { color:#ebc47f; text-transform:uppercase; letter-spacing:.14em; font-size:10px; }
+.annur-welcome h2 { font:500 28px/1.25 Georgia,serif; padding:0; margin:12px 0; color:#fff8e7; background:none; }
+.annur-welcome p { max-width:470px; margin:0; line-height:1.8; color:#c9dacf; }
+.annur-welcome .annur-visit { flex-shrink:0; border:1px solid #ebc47f88; border-radius:6px; padding:12px 16px; color:#f7d9a2; font-size:12px; }
+.annur-shortcuts { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:28px; }
+.annur-shortcuts a { display:flex; flex-direction:column; gap:10px; padding:20px; border:1px solid var(--border-color); border-radius:9px; background:var(--annur-surface); text-decoration:none; }
+.annur-shortcuts a:hover { border-color:var(--link-fg); }
+.annur-shortcuts span { color:var(--body-quiet-color); font-size:10px; letter-spacing:.06em; text-transform:uppercase; }
+.annur-shortcuts strong { font:500 20px/1.2 Georgia,serif; color:var(--body-loud-color); }
+.annur-shortcuts small { font-size:11px; line-height:1.6; color:var(--body-quiet-color); }
+.module { border:1px solid var(--border-color); border-radius:9px; background:var(--annur-surface); margin-bottom:22px; }
+.module h2,.module caption,.inline-group h2 { background:var(--secondary); color:#fff4dc; padding:13px 16px; font-size:12px; letter-spacing:.035em; border-radius:8px 8px 0 0; }
+.module table { border-radius:0 0 9px 9px; }
+.dashboard .module table td,.dashboard .module table th { padding:14px 16px; }
+.dashboard .module table th { width:100%; }
+#recent-actions-module { padding-bottom:12px; }
+#recent-actions-module h3 { padding-inline:16px; font-size:12px; }
+#recent-actions-module .actionlist { margin:0 16px; }
+#recent-actions-module .actionlist li { margin-bottom:16px; line-height:1.6; }
+#nav-sidebar { background:var(--annur-surface); border-right:1px solid var(--border-color); padding-top:16px; }
+#nav-sidebar .module { margin:10px; border:0; }
+#nav-sidebar table th,#nav-sidebar table td { padding-block:10px; }
+#nav-filter { margin:0 10px 10px; width:calc(100% - 20px); border-radius:6px; padding:10px; }
+#changelist { border-radius:9px; }
+#changelist #toolbar { border-radius:9px 9px 0 0; padding:16px; }
+#changelist .actions { padding:12px 16px; }
+#changelist-filter h2 { border-radius:0 9px 0 0; }
+.results table thead th { padding:12px 10px; }
+.results table tbody td,.results table tbody th { padding:13px 10px; }
+.form-row { padding:16px; }
+.aligned label { font-weight:600; font-size:12px; }
+input[type=text],input[type=password],input[type=email],input[type=url],input[type=number],select,textarea { border-radius:5px; border-color:var(--border-color); padding:9px 10px; max-width:100%; box-sizing:border-box; }
+textarea { min-height:110px; }
+.submit-row { padding:16px; border-radius:9px; background:var(--annur-surface); }
+.button,input[type=submit],input[type=button],.submit-row input { border-radius:6px; padding:11px 18px; }
+.object-tools a { border-radius:6px; padding:10px 16px; }
+.help,.help-tooltip { line-height:1.7; }
+.inline-group { border-radius:9px; }
+.inline-related h3 { background:var(--darkened-bg); padding:12px 16px; }
+a:focus-visible,button:focus-visible { outline:2px solid #b28a45; outline-offset:3px; }
+body.login { background:var(--body-bg); }
+.login #container { width:min(440px,calc(100% - 32px)); margin:8vh auto; border:1px solid var(--border-color); border-radius:14px; background:var(--annur-surface); box-shadow:0 18px 60px #0b302915; }
+.login #header { padding:28px; border-radius:13px 13px 0 0; justify-content:center; }
+.login #content { padding:28px; }
+.login .form-row { padding:8px 0; }
+.login .form-row label { margin-bottom:6px; font-size:12px; }
+.login #content-main { width:100%; }
+.login .submit-row { padding:18px 0 0; text-align:left; }
+.login .submit-row input { width:100%; }
+@media(max-width:1100px) { .annur-shortcuts { grid-template-columns:1fr; }.annur-welcome { flex-direction:column; align-items:start; } }
+@media(max-width:767px) { #header { padding:18px; }.annur-brand { font-size:22px; }.annur-brand small { font-size:9px; }#content { padding:20px 16px; }div.breadcrumbs { padding:12px 16px; }.annur-welcome { padding:20px; }.annur-welcome h2 { font-size:24px; }.dashboard .module table td,.dashboard .module table th { padding:12px 10px; }.form-row { padding:12px; } }

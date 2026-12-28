@@ -126,6 +126,8 @@ npm run build                     # hasil di frontend/dist
 
 ## Menjalankan dengan Docker
 
+Panduan langkah demi langkah, pengisian donasi, pilihan port, dan pemeriksaan database: **[Panduan Docker & admin](docs/PANDUAN_DOCKER.md)**. Database kosong kini diisi otomatis saat pertama dijalankan; restart mempertahankan suntingan admin.
+
 ```bash
 docker compose up --build
 ```
@@ -187,6 +189,7 @@ Semua endpoint berada di `/api/`.
 | GET | `/api/agenda/?waktu=akan-datang` | Agenda mendatang, urut terdekat |
 | GET | `/api/agenda/?waktu=selesai` | Agenda terlaksana, urut terbaru |
 | GET | `/api/tautan/` | Tautan terkait |
+| GET | `/api/donasi/` dan `/api/donasi/<id>/` | Program donasi aktif dengan metode pembayaran aktif (QRIS, bank, dompet digital, lainnya). Publik hanya baca; pengaturan melalui Django Admin |
 | GET | `/api/unduhan/` | Dokumen unduhan yang ditandai terbit (PDF/Office, maks. 10 MB saat diunggah) |
 | POST | `/api/pesan/` | Kirim pesan kontak. 201 bila valid, 400 bila tidak valid, 429 bila lebih dari 5 per jam per IP |
 | POST | `/api/auth/token/` | Login staf, mengembalikan `access` dan `refresh` |
@@ -274,13 +277,13 @@ Akun demo **tidak disimpan di GitHub**. Akun dibuat lokal dengan `createsuperuse
 **Sudah berfungsi dan diuji**
 
 - Backend: model, serializer, ViewSet dan Router, pagination, pencarian, filter agenda, permission, throttling, JWT, drf-spectacular, Django Admin dengan tema hijau, `seed_data` yang idempotent, dan modul Unduhan.
-- Pengujian: 17 test `APITestCase` lulus (`uv run python manage.py test core`).
-- Frontend: seluruh halaman publik (Beranda, Profil, Program, Berita, Agenda, Jadwal Sholat, Kontak). Pengelolaan konten menggunakan Django Admin melalui ikon gembok di footer. `npm run build` berhasil.
+- Pengujian: 27 test lulus (`uv run python manage.py test core`), termasuk publikasi donasi, validasi metode, unggah QRIS lewat admin, dan inisialisasi yang mempertahankan data lama.
+- Frontend: seluruh halaman publik (Beranda, Profil, Program, Berita, Agenda, Jadwal Sholat, Donasi, Kontak). Pengelolaan konten menggunakan Django Admin melalui ikon gembok di footer. `npm run build` berhasil. Donasi mendukung salin nomor, QRIS ukuran asli, dan kontak WhatsApp dari data admin; tidak memproses transaksi otomatis.
 - CI: GitHub Actions menjalankan `manage.py check`, tes backend, dan build frontend pada setiap push.
 
 **Belum dikerjakan atau belum diverifikasi**
 
-- Docker belum diuji pada lingkungan pengerjaan karena Docker tidak tersedia. Jalankan `docker compose up --build` untuk memverifikasi.
+- Konfigurasi Compose sudah divalidasi; build Docker lokal sedang terhalang drive C penuh (`input/output error` / `read-only file system`). Runtime container dan persistensi belum terverifikasi sampai penyimpanan diperbaiki.
 - Deployment, domain, dan HTTPS belum dilakukan. Tidak ada URL produksi yang aktif.
 - Object storage untuk media produksi belum diintegrasikan. Gambar dan dokumen masih disimpan di volume.
 - Sinkronisasi berita otomatis seperti `sync_news` di PCM belum dibuat. Berita diisi melalui Django Admin.
