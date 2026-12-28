@@ -116,7 +116,6 @@ function Footer() {
           <span className="footer-eyebrow">Rumah ibadah · Ruang kebersamaan</span>
           <h3>Masjid An-Nur Tanjung Anom</h3>
           <p>{profil?.alamat && profil.alamat !== BELUM ? profil.alamat : "Alamat: " + BELUM}</p>
-          <p>Telepon: {profil?.telepon ?? BELUM}</p>
         </div>
         <div className="footer-links">
           <h3>Tautan terkait</h3>

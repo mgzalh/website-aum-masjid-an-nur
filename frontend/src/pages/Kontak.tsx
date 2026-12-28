@@ -6,6 +6,12 @@ import { teksOrBelum } from "../lib/format";
 import { ErrorState, Loading, PageHeader } from "../components/States";
 
 const KOSONG = { nama: "", email: "", subjek: "", isi: "" };
+const KONTAK_TELEPON = [
+  { nama: "Bapak Didik Suradi, SE", nomor: "081329164406" },
+  { nama: "Bapak Bangun Mulya Wijaya", nomor: "08122629443" },
+  { nama: "Bapak Ribudiyanto", nomor: "08122644966" },
+  { nama: "Bapak Didik Sugiyarto", nomor: "082137703200" },
+];
 
 export default function Kontak() {
   useMeta("Kontak | Masjid An-Nur Tanjung Anom", "Alamat, jam layanan, dan formulir pesan untuk Masjid An-Nur Tanjung Anom.");
@@ -53,7 +59,12 @@ export default function Kontak() {
               <p>{teksOrBelum(p.alamat)}</p>
               <p><strong>Wilayah:</strong> {teksOrBelum(p.wilayah)}</p>
               <p><strong>Jam layanan:</strong> {teksOrBelum(p.jam_layanan)}</p>
-              <p><strong>Telepon:</strong> {teksOrBelum(p.telepon)}</p>
+              <p><strong>Telepon:</strong></p>
+              <ul className="plain-list">
+                {KONTAK_TELEPON.map(({ nama, nomor }) => (
+                  <li key={nomor}>{nama}: <a href={`tel:${nomor}`}>{nomor}</a></li>
+                ))}
+              </ul>
               {p.latitude && p.longitude && (
                 <div className="map">
                   <iframe
