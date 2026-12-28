@@ -56,7 +56,7 @@ export default function Donasi() {
           <p>Berbagi untuk memakmurkan masjid dan membantu sesama. Temukan tujuan donasi yang ingin Anda dukung.</p>
           <a className="btn donasi-cta" href="#program-donasi">Lihat program donasi <span aria-hidden="true">↗</span></a>
         </div>
-        <figure><img src="/images/mihrab-masjid-an-nur.jpg" alt="Mihrab Masjid An-Nur Tanjung Anom" /><figcaption>Dari jamaah, untuk kebaikan bersama.</figcaption></figure>
+        <figure><img src="/images/donasi-masjid-an-nur.jpg" alt="Pembangunan Masjid An-Nur Tanjung Anom" /><figcaption>Dari jamaah, untuk kebaikan bersama.</figcaption></figure>
       </div>
     </section>
     <div className="container section" id="program-donasi">
