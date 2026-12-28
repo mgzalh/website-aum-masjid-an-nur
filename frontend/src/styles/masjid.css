@@ -45,6 +45,11 @@ h3 { font-size:1.45rem; }
     repeating-linear-gradient(-45deg,transparent 0 33px,#b8c8a413 34px,transparent 35px 68px);
   mask-image:linear-gradient(90deg,transparent 12%,#000 99%);
 }
+.page-header::after {
+  content:""; pointer-events:none; position:absolute; inset:0; z-index:-1;
+  background:url("/images/masjid-an-nur-page-header.png") center/cover no-repeat;
+  opacity:.5;
+}
 .home-hero::after { content:""; position:absolute; pointer-events:none; z-index:-1; width:min(40vw,600px); aspect-ratio:1; right:-10%; top:22%; transform:rotate(45deg); border:1px solid #c0ceac29; outline:1px solid #c0ceac1c; outline-offset:12px; }
 .hero-layout { display:grid; grid-template-columns:1.1fr 1fr; align-items:center; gap:2rem; padding-block:clamp(2.75rem,4.2vw,4.7rem); }
 .place { display:flex; align-items:center; gap:.7rem; margin:0 0 1.35rem; color:#e8daaf; font:600 .7rem/1.5 var(--font); text-transform:uppercase; letter-spacing:.19em; }
