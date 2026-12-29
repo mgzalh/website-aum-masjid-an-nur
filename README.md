@@ -58,28 +58,27 @@ Selain bagian di atas, seluruh kode dibuat untuk tugas ini.
 
 ```
  Browser (HP / desktop)
-   │  HTML, CSS, JS (Vite build)            ┌─────────────────────────────┐
-   ├──────────────────────────────────────► │ Frontend (React + Router)   │
-   │                                        │ nginx, port 3000 / domain   │
-   │  JSON via fetch()                      └─────────────────────────────┘
+   │  HTML, CSS, JS (Vite build)            ┌────────────────────────────────────────┐
+   ├──────────────────────────────────────► │ Frontend (React + Router)              │
+   │  https://masjidannur.web.id            │ Vercel (produksi) / nginx (Docker)     │
+   │  JSON via fetch()                      └────────────────────────────────────────┘
    │  Authorization: Bearer <JWT>
    ▼
- ┌─────────────────────────────────────┐   media/gambar   ┌──────────────────────────┐
- │ API Django 6 + DRF (Gunicorn)       │ ───────────────► │ Media: named volume      │
- │ WhiteNoise (statis), CORS, JWT,     │                  │ (dev/Docker) → object    │
- │ throttling, drf-spectacular         │                  │ storage (produksi)       │
- └─────────────────────────────────────┘                  └──────────────────────────┘
+ ┌────────────────────────────────────────┐   media/gambar   ┌───────────────────────────────┐
+ │ API Django 6 + DRF (Gunicorn)          │ ───────────────► │ Media: Supabase Storage (S3)  │
+ │ Render (api.masjidannur.web.id)        │                  │ via django-storages (prod) /  │
+ │ WhiteNoise, CORS, JWT, drf-spectacular │                  │ named volume (Docker lokal)   │
+ └────────────────────────────────────────┘                  └───────────────────────────────┘
    │  ORM
    ▼
- ┌─────────────────────────────────────┐
- │ PostgreSQL 17 (Docker/produksi)     │
- │ SQLite (pengembangan lokal)         │
- └─────────────────────────────────────┘
+ ┌────────────────────────────────────────┐
+ │ PostgreSQL 17                          │
+ │ Supabase Singapore (produksi/bersama)  │
+ │ Docker PostgreSQL 17 / SQLite (lokal)  │
+ └────────────────────────────────────────┘
 ```
 
-Browser memanggil frontend, lalu frontend memanggil API melalui URL dari `VITE_API_URL`. API hanya mengizinkan origin frontend lewat `CORS_ALLOWED_ORIGINS`.
-
-> **[PERLU DIISI]** Setelah deployment: tambahkan domain dan platform aktual ke diagram di atas.
+Browser memanggil frontend (`https://masjidannur.web.id`), lalu frontend memanggil API melalui URL dari `VITE_API_URL`. API hanya mengizinkan origin frontend lewat `CORS_ALLOWED_ORIGINS`.
 
 ## Struktur proyek
 
@@ -243,34 +242,34 @@ Akun demo **tidak disimpan di GitHub**. Akun dibuat lokal dengan `createsuperuse
 
 ## Deployment, domain, DNS, dan platform
 
-> **[PERLU DIISI]** Bagian ini diisi setelah deployment dilakukan. Jangan mengklaim URL atau platform yang belum aktif.
+Website sudah dideploy ke produksi dan aktif melalui HTTPS:
 
-**Status saat ini: belum ada deployment yang dijalankan.** Belum ada URL produksi yang aktif.
+| Komponen | Platform & Konfigurasi | Alasan Memilih Platform | Status |
+|---|---|---|---|
+| **Frontend** | **Vercel** (Root Directory `frontend/`, preset Vite, rewrite SPA di `frontend/vercel.json`) | Build Vite otomatis tiap push ke `main`, CDN cepat, gratis, dan sertifikat SSL custom domain otomatis | Aktif (`https://masjidannur.web.id`) |
+| **Backend** | **Render Web Service** (Root Directory `backend/`, `Dockerfile` Docker, region Singapore) | Mendukung container Docker Django + Gunicorn langsung dari monorepo pada paket gratis | Aktif (`https://api.masjidannur.web.id`) |
+| **Database** | **Supabase PostgreSQL** (region `ap-southeast-1` Singapore) | Menyediakan PostgreSQL terkelola gratis dan sekaligus terintegrasi dengan object storage S3 | Aktif |
+| **Media** | **Supabase Storage (S3)** bucket publik `media` via `django-storages` + `boto3` | File gambar/QRIS dan dokumen tetap permanen setelah redeploy (disk container Render bersifat sementara) | Aktif |
 
-| Komponen | Pilihan yang direncanakan | Status |
-|---|---|---|
-| Frontend | Vercel (Root Directory `frontend/`) atau Render Static Site | Belum dideploy |
-| Backend | Render Web Service atau Railway (Root Directory `backend/`), Dockerfile | Belum dideploy |
-| Database | Neon atau Supabase (PostgreSQL) | Belum dibuat |
-| Media | Supabase Storage (S3) atau Cloudflare R2 melalui `django-storages` | Belum diintegrasikan |
+**URL Produksi:**
 
-**Langkah yang direncanakan:**
+- **Frontend:** `https://masjidannur.web.id` (redirect `308` ke `https://www.masjidannur.web.id`; URL cadangan Vercel: `https://masjid-an-nur-six.vercel.app`)
+- **Backend API:** `https://api.masjidannur.web.id/api/` *(URL bawaan Render: `https://masjid-an-nur-api.onrender.com/api/`)*
+- **Swagger UI (`/api/docs/`):** `https://api.masjidannur.web.id/api/docs/`
+- **Django Admin:** `https://api.masjidannur.web.id/admin/`
 
-1. Daftarkan domain pribadi atas nama mahasiswa (`.my.id` atau `.web.id`). Daftar melalui registrar resmi PANDI.
-2. Tentukan subdomain proyek untuk frontend dan API.
-3. Di DNS, tambahkan record `CNAME` sesuai petunjuk platform.
-4. Isi environment variable di dashboard platform. Jangan menaruh nilai rahasia di repositori.
-5. Pastikan `CORS_ALLOWED_ORIGINS` hanya berisi domain frontend.
-6. Jalankan `seed_data` pada database produksi, lalu buat akun staf.
-7. Verifikasi HTTPS, `/api/docs/`, login Django Admin `/admin/`, dan pengiriman pesan.
+**Domain dan Tabel Record DNS:**
 
-> **[PERLU DIISI setelah deployment]:**
-> - Registrar dan nama domain yang didaftarkan
-> - Tabel record DNS yang dibuat
-> - URL produksi frontend, API, dan `/api/docs/`
-> - Platform yang dipilih beserta alasannya
+- **Registrar:** Dewabiz (registrar resmi PANDI)
+- **Domain:** `masjidannur.web.id` (terdaftar 29 Desember 2026 – 29 Desember 2027)
 
-**Catatan media produksi.** Pada Docker dan pengembangan, gambar disimpan di volume dan disajikan Django (`SERVE_MEDIA=True`). Untuk produksi, gambar harus disimpan di object storage melalui `django-storages`. Integrasi itu belum dikerjakan. Tanpanya, gambar dapat hilang setiap redeploy pada platform yang tidak menyediakan disk permanen.
+| Tipe | Nama / Host | Nilai / Target | TTL | Fungsi |
+|---|---|---|---|---|
+| `A` | `masjidannur.web.id` (`@`) | `216.198.79.1` | `3600` | Redirect domain apex ke `www.masjidannur.web.id` (Vercel) |
+| `CNAME` | `www.masjidannur.web.id` (`www`) | `01f2f5c8f4f260a0.vercel-dns-017.com.` | `3600` | Frontend produksi di Vercel (HTTPS aktif) |
+| `CNAME` | `api.masjidannur.web.id` (`api`) | `masjid-an-nur-api.onrender.com.` | `3600` | Subdomain API backend di Render |
+
+**Catatan media produksi.** Pada Docker lokal, gambar dapat disimpan di volume (`SERVE_MEDIA=True`). Pada produksi (Render), variabel `AWS_STORAGE_BUCKET_NAME`, `AWS_S3_ENDPOINT_URL`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, dan `AWS_S3_CUSTOM_DOMAIN` diisi di dashboard platform sehingga Django otomatis memakai `S3Storage` (`django-storages`) ke bucket publik `media` di Supabase Storage dan mengatur `SERVE_MEDIA=False`.
 
 ## Status pengerjaan
 
@@ -281,11 +280,10 @@ Akun demo **tidak disimpan di GitHub**. Akun dibuat lokal dengan `createsuperuse
 - Frontend: seluruh halaman publik (Beranda, Profil, Program, Berita, Agenda, Jadwal Sholat, Donasi, Kontak). Pengelolaan konten menggunakan Django Admin melalui ikon gembok di footer. `npm run build` berhasil. Donasi mendukung salin nomor, QRIS ukuran asli, dan kontak WhatsApp dari data admin; tidak memproses transaksi otomatis.
 - CI: GitHub Actions menjalankan `manage.py check`, tes backend, dan build frontend pada setiap push.
 - Docker: [pengujian GitHub Actions berhasil](https://github.com/mgzalh/website-aum-masjid-an-nur/actions/runs/52202882359) dari checkout bersih dan juga telah diverifikasi langsung secara lokal di Docker Desktop (`db`, `api`, `web` berstatus healthy, `uv run python manage.py seed_data`, API/halaman web, CSS admin dengan `DEBUG=False`, proses non-root, serta persistensi data setelah `down` lalu `up` tanpa menghapus volume).
+- Deployment & domain: frontend aktif via HTTPS di `https://masjidannur.web.id` (`https://www.masjidannur.web.id`, Vercel), backend API/Admin aktif via HTTPS di `https://api.masjidannur.web.id` (`https://masjid-an-nur-api.onrender.com`, Render) dengan database PostgreSQL Supabase dan penyimpanan media permanen Supabase Storage (S3 via `django-storages`).
 
 **Belum dikerjakan atau belum diverifikasi**
 
-- Deployment, domain, dan HTTPS belum dilakukan. Tidak ada URL produksi yang aktif.
-- Object storage untuk media produksi belum diintegrasikan. Gambar dan dokumen masih disimpan di volume.
 - Sinkronisasi berita otomatis seperti `sync_news` di PCM belum dibuat. Berita diisi melalui Django Admin.
 - Foto masjid dan foto pengurus belum ada. Gambar hanya boleh diisi dari sumber yang memiliki izin dan wajib dikreditkan.
 - Data tentang, sejarah, visi, misi, kontak, jam layanan, dan statistik belum tersedia dan perlu diperoleh dari pengurus.
