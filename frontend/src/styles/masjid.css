@@ -47,7 +47,7 @@ h3 { font-size:1.45rem; }
 }
 .page-header::after {
   content:""; pointer-events:none; position:absolute; inset:0; z-index:-1;
-  background:url("/images/masjid-an-nur-page-header.png") center/cover no-repeat;
+  background:url("/images/masjid-an-nur-page-header.png") center 32%/cover no-repeat;
   opacity:.5;
 }
 .home-hero::after { content:""; position:absolute; pointer-events:none; z-index:-1; width:min(40vw,600px); aspect-ratio:1; right:-10%; top:22%; transform:rotate(45deg); border:1px solid #c0ceac29; outline:1px solid #c0ceac1c; outline-offset:12px; }
