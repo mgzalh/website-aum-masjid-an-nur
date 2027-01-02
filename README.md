@@ -73,8 +73,8 @@ Selain bagian di atas, seluruh kode dibuat untuk tugas ini.
    │  Authorization: Bearer <JWT>
    ▼
  ┌────────────────────────────────────────┐   media/gambar   ┌───────────────────────────────┐
- │ API Django 6 + DRF (Gunicorn)          │ ───────────────► │ Media: Supabase Storage (S3)  │
- │ Render (api.masjidannur.web.id)        │                  │ via django-storages (prod) /  │
+ │ API Django 6 + DRF                   │ ───────────────► │ Media: Supabase Storage (S3)  │
+ │ Vercel sin1 (api.masjidannur.web.id)   │                  │ via django-storages (prod) /  │
  │ WhiteNoise, CORS, JWT, drf-spectacular │                  │ named volume (Docker lokal)   │
  └────────────────────────────────────────┘                  └───────────────────────────────┘
    │  ORM
@@ -255,14 +255,14 @@ Website sudah dideploy ke produksi dan aktif melalui HTTPS:
 | Komponen | Platform & Konfigurasi | Alasan Memilih Platform | Status |
 |---|---|---|---|
 | **Frontend** | **Vercel** (Root Directory `frontend/`, preset Vite, rewrite SPA di `frontend/vercel.json`) | Build Vite otomatis tiap push ke `main`, CDN cepat, gratis, dan sertifikat SSL custom domain otomatis | Aktif (`https://masjidannur.web.id`) |
-| **Backend** | **Render Web Service** (Root Directory `backend/`, `Dockerfile` Docker, region Singapore) | Mendukung container Docker Django + Gunicorn langsung dari monorepo pada paket gratis | Aktif (`https://api.masjidannur.web.id`) |
+| **Backend** | **Vercel Python / Django** (Root Directory `backend/`, `uv.lock`, `backend/vercel.json`, region Singapore `sin1`) | Tidak ada jeda tidur (*sleep*) seperti Render Free, satu platform dengan frontend, build `uv` & `collectstatic` otomatis | Aktif (`https://api.masjidannur.web.id`) |
 | **Database** | **Supabase PostgreSQL** (region `ap-southeast-1` Singapore) | Menyediakan PostgreSQL terkelola gratis dan sekaligus terintegrasi dengan object storage S3 | Aktif |
-| **Media** | **Supabase Storage (S3)** bucket publik `media` via `django-storages` + `boto3` | File gambar/QRIS dan dokumen tetap permanen setelah redeploy (disk container Render bersifat sementara) | Aktif |
+| **Media** | **Supabase Storage (S3)** bucket publik `media` via `django-storages` + `boto3` | File gambar/QRIS dan dokumen tetap permanen setelah redeploy (fungsi serverless bersifat stateless) | Aktif |
 
 **URL Produksi:**
 
 - **Frontend:** `https://masjidannur.web.id` (redirect `308` ke `https://www.masjidannur.web.id`; URL cadangan Vercel: `https://masjid-an-nur-six.vercel.app`)
-- **Backend API:** `https://api.masjidannur.web.id/api/` *(URL bawaan Render: `https://masjid-an-nur-api.onrender.com/api/`)*
+- **Backend API:** `https://api.masjidannur.web.id/api/` *(URL bawaan Vercel: `https://masjid-an-nur-api.vercel.app/api/`)*
 - **Swagger UI (`/api/docs/`):** `https://api.masjidannur.web.id/api/docs/`
 - **Django Admin:** `https://api.masjidannur.web.id/admin/`
 
@@ -275,9 +275,9 @@ Website sudah dideploy ke produksi dan aktif melalui HTTPS:
 |---|---|---|---|---|
 | `A` | `masjidannur.web.id` (`@`) | `216.198.79.1` | `3600` | Redirect domain apex ke `www.masjidannur.web.id` (Vercel) |
 | `CNAME` | `www.masjidannur.web.id` (`www`) | `01f2f5c8f4f260a0.vercel-dns-017.com.` | `3600` | Frontend produksi di Vercel (HTTPS aktif) |
-| `CNAME` | `api.masjidannur.web.id` (`api`) | `masjid-an-nur-api.onrender.com.` | `3600` | Subdomain API backend di Render |
+| `CNAME` | `api.masjidannur.web.id` (`api`) | `903998d85c075e71.vercel-dns-017.com.` | `3600` | Subdomain API backend di Vercel (`sin1`) |
 
-**Catatan media produksi.** Pada Docker lokal, gambar dapat disimpan di volume (`SERVE_MEDIA=True`). Pada produksi (Render), variabel `AWS_STORAGE_BUCKET_NAME`, `AWS_S3_ENDPOINT_URL`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, dan `AWS_S3_CUSTOM_DOMAIN` diisi di dashboard platform sehingga Django otomatis memakai `S3Storage` (`django-storages`) ke bucket publik `media` di Supabase Storage dan mengatur `SERVE_MEDIA=False`.
+**Catatan media produksi.** Pada Docker lokal, gambar dapat disimpan di volume (`SERVE_MEDIA=True`). Pada produksi (Vercel), variabel `AWS_STORAGE_BUCKET_NAME`, `AWS_S3_ENDPOINT_URL`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, dan `AWS_S3_CUSTOM_DOMAIN` diisi di dashboard platform sehingga Django otomatis memakai `S3Storage` (`django-storages`) ke bucket publik `media` di Supabase Storage dan mengatur `SERVE_MEDIA=False`.
 
 ## Status pengerjaan
 
@@ -288,7 +288,7 @@ Website sudah dideploy ke produksi dan aktif melalui HTTPS:
 - Frontend: seluruh halaman publik (Beranda, Profil, Program, Berita, Agenda, Jadwal Sholat, Donasi, Kontak). Pengelolaan konten menggunakan Django Admin melalui ikon gembok di footer. `npm run build` berhasil. Donasi mendukung salin nomor, QRIS ukuran asli, dan kontak WhatsApp dari data admin; tidak memproses transaksi otomatis.
 - CI: GitHub Actions menjalankan `manage.py check`, tes backend, dan build frontend pada setiap push.
 - Docker: [pengujian GitHub Actions berhasil](https://github.com/mgzalh/website-aum-masjid-an-nur/actions/runs/52202882359) dari checkout bersih dan juga telah diverifikasi langsung secara lokal di Docker Desktop (`db`, `api`, `web` berstatus healthy, `uv run python manage.py seed_data`, API/halaman web, CSS admin dengan `DEBUG=False`, proses non-root, serta persistensi data setelah `down` lalu `up` tanpa menghapus volume).
-- Deployment & domain: frontend aktif via HTTPS di `https://masjidannur.web.id` (`https://www.masjidannur.web.id`, Vercel), backend API/Admin aktif via HTTPS di `https://api.masjidannur.web.id` (`https://masjid-an-nur-api.onrender.com`, Render) dengan database PostgreSQL Supabase dan penyimpanan media permanen Supabase Storage (S3 via `django-storages`).
+- Deployment & domain: frontend aktif via HTTPS di `https://masjidannur.web.id` (`https://www.masjidannur.web.id`, Vercel) dan backend API/Admin aktif via HTTPS di `https://api.masjidannur.web.id` (`https://masjid-an-nur-api.vercel.app`, Vercel `sin1`) dengan database PostgreSQL Supabase dan penyimpanan media permanen Supabase Storage (S3 via `django-storages`).
 
 **Belum dikerjakan atau belum diverifikasi**
 
