@@ -6,7 +6,15 @@ Website Amal Usaha Muhammadiyah (AUM) berupa masjid, dibangun sebagai **Tugas 2 
 
 ## Anggota kelompok
 
-> **[PERLU DIISI]** Nama dan NIM anggota kelompok. Jangan diunggah ke repo jika berisi data pribadi yang tidak ingin dipublikasikan; kirim terpisah ke dosen sesuai ketentuan pengumpulan.
+1. Muhammad Ghafarel Zidane Al Hakim (`L200240230`)
+2. Fawaz Kholifatullah Al Jamharoh (`L200240228`)
+
+## Link website masjid
+
+- **Website Masjid (Frontend):** https://masjidannur.web.id (`https://www.masjidannur.web.id`)
+- **Backend API:** https://api.masjidannur.web.id/api/
+- **Dokumentasi API (Swagger UI):** https://api.masjidannur.web.id/api/docs/
+- **Django Admin:** https://api.masjidannur.web.id/admin/
 
 ## Identitas
 
