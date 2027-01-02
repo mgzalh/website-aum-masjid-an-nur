@@ -130,8 +130,7 @@ function Footer() {
       <div className="container footer-wordmark" aria-hidden="true">AN-NUR</div>
       <div className="container footer-note">
         <p>
-          Website ini dibuat untuk tugas kuliah Pemrograman Web berbasis Framework, bukan website resmi
-          Masjid An-Nur Tanjung Anom.
+          Website informasi Masjid An-Nur Tanjung Anom, dikembangkan dalam mata kuliah Pemrograman Web berbasis Framework.
         </p>
         <div className="footer-copyright-row">
           <p className="small">© {new Date().getFullYear()} Masjid An-Nur Tanjung Anom</p>

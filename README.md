@@ -2,7 +2,7 @@
 
 Website Amal Usaha Muhammadiyah (AUM) berupa masjid, dibangun sebagai **Tugas 2 TIF1336 — Pemrograman Web berbasis Framework** dengan arsitektur terpisah: REST API Django + DRF di `backend/` dan frontend Vite + React + TypeScript di `frontend/`.
 
-> **Keterangan:** Website ini dibuat untuk tugas kuliah Pemrograman Web berbasis Framework, bukan website resmi Masjid An-Nur Tanjung Anom.
+> **Keterangan:** Website informasi Masjid An-Nur Tanjung Anom, dikembangkan dalam mata kuliah Pemrograman Web berbasis Framework dan dipersiapkan untuk pengelolaan bersama pengurus masjid.
 
 ## Anggota kelompok
 
@@ -299,4 +299,4 @@ Website sudah dideploy ke produksi dan aktif melalui HTTPS:
 
 ## Lisensi dan atribusi
 
-- Website ini dibuat untuk tugas kuliah Pemrograman Web berbasis Framework, bukan website resmi Masjid An-Nur Tanjung Anom.
+- Website informasi Masjid An-Nur Tanjung Anom, dikembangkan dalam mata kuliah Pemrograman Web berbasis Framework.
