@@ -56,16 +56,37 @@ function pesanDariError(data: unknown, status: number): ApiError {
   return new ApiError(status, message, fieldErrors);
 }
 
+const RETRY_DELAYS_MS = [2000, 4000, 8000, 12000];
+const RETRYABLE_STATUS = new Set([502, 503, 504]);
+
+function tunggu(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 async function kirim(path: string, init: RequestInit, dengan_token: boolean): Promise<Response> {
   const headers = new Headers(init.headers);
   if (!(init.body instanceof FormData)) headers.set("Content-Type", "application/json");
   headers.set("Accept", "application/json");
   if (dengan_token && sesi.access()) headers.set("Authorization", `Bearer ${sesi.access()}`);
-  try {
-    return await fetch(`${BASE_URL}${path}`, { ...init, headers });
-  } catch {
-    throw new ApiError(0, "Tidak dapat terhubung ke server. Periksa koneksi internet Anda.");
+
+  const method = (init.method ?? "GET").toUpperCase();
+  const bisaUlang = method === "GET" || method === "HEAD";
+  const maksUlang = bisaUlang ? RETRY_DELAYS_MS.length : 0;
+
+  for (let percobaan = 0; percobaan <= maksUlang; percobaan++) {
+    try {
+      const res = await fetch(`${BASE_URL}${path}`, { ...init, headers });
+      if (!bisaUlang || !RETRYABLE_STATUS.has(res.status) || percobaan === maksUlang) {
+        return res;
+      }
+    } catch {
+      if (init.signal?.aborted || percobaan === maksUlang) {
+        throw new ApiError(0, "Tidak dapat terhubung ke server. Periksa koneksi internet Anda atau tunggu sebentar lalu coba lagi.");
+      }
+    }
+    await tunggu(RETRY_DELAYS_MS[percobaan]);
   }
+  throw new ApiError(0, "Tidak dapat terhubung ke server. Periksa koneksi internet Anda.");
 }
 
 /** Mencoba memperbarui access token memakai refresh token. */
